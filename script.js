@@ -516,40 +516,75 @@ function showToast(title, message, type = 'success') {
 
 // ------------------------------ Contact Actions & Print ------------------------------
 function initContactActions() {
-  // Contact Form Submission (Direct to Email: dharmamudita404@gmail.com)
+  // Web3Forms Direct AJAX Submission (Direct to Inbox dharmamudita404@gmail.com)
   const contactForm = document.getElementById('contact-form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+  const submitBtn = contactForm ? contactForm.querySelector('button[type="submit"]') : null;
+
+  if (contactForm && submitBtn) {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       cyberAudio.click();
 
-      const name = document.getElementById('form-name').value.trim();
-      const email = document.getElementById('form-email').value.trim();
-      const message = document.getElementById('form-message').value.trim();
+      const nameInput = document.getElementById('form-name');
+      const emailInput = document.getElementById('form-email');
+      const messageInput = document.getElementById('form-message');
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
 
       if (!name || !email || !message) {
         showToast('Data Belum Lengkap', 'Mohon lengkapi formulir sebelum mengirim pesan.', 'error');
         return;
       }
 
-      // Professional email subject and body formatting
-      const subject = encodeURIComponent(`Pesan Portofolio dari ${name}`);
-      const body = encodeURIComponent(
-        `Halo Dharma Mudita,\n\n` +
-        `Nama Pengirim : ${name}\n` +
-        `Email Pengirim: ${email}\n\n` +
-        `Isi Pesan:\n"${message}"\n\n` +
-        `---\n` +
-        `Pesan ini dikirim melalui formulir kontak portofolio Dharma Mudita.`
-      );
-      const mailtoUrl = `mailto:dharmamudita404@gmail.com?subject=${subject}&body=${body}`;
+      // Save button state and set animated loading spinner
+      const originalBtnContent = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.85';
+      submitBtn.innerHTML = `
+        <svg class="w-5 h-5 animate-spin text-slate-950" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span class="font-extrabold tracking-wide text-slate-950">Mengirim Pesan...</span>
+      `;
 
-      showToast('Membuka Aplikasi Email...', 'Menghubungkan ke dharmamudita404@gmail.com');
-      contactForm.reset();
+      showToast('Mengirim Pesan...', 'Sedang meneruskan pesan ke email Dharma Mudita.', 'info');
 
-      setTimeout(() => {
-        window.location.href = mailtoUrl;
-      }, 500);
+      try {
+        const formData = new FormData(contactForm);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: json
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          showToast('Pesan Berhasil Terkirim!', `Terima kasih ${name}, pesan Anda telah masuk ke Gmail Dharma Mudita.`, 'success');
+          contactForm.reset();
+        } else {
+          showToast('Pengiriman Gagal', result.message || 'Terjadi kendala saat mengirim pesan.', 'error');
+        }
+      } catch (err) {
+        console.error('Web3Forms submit error:', err);
+        showToast('Koneksi Terkendala', 'Membuka aplikasi email sebagai alternatif...', 'info');
+        const subject = encodeURIComponent(`Pesan Portofolio dari ${name}`);
+        const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`);
+        window.location.href = `mailto:dharmamudita404@gmail.com?subject=${subject}&body=${body}`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.innerHTML = originalBtnContent;
+      }
     });
   }
 
