@@ -43,7 +43,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=28">
 </head>
 <body class="text-slate-100 bg-[#050a16] selection:bg-[#d7fc04] selection:text-slate-950 overflow-x-hidden">
 
@@ -1071,8 +1071,11 @@
           </div>
         </div>
 
-        <!-- Contact Form -->
+        <!-- Contact Form with Web3Forms Integration -->
         <form id="contact-form" class="space-y-4">
+          <input type="hidden" name="access_key" value="f8ebf52c-20b6-41eb-9b0f-213144749023">
+          <input type="hidden" name="subject" value="Pesan Baru dari Formulir Portofolio Dharma Mudita">
+          <input type="hidden" name="from_name" value="Portofolio Dharma Mudita">
           
           <!-- Name Input Group -->
           <div class="space-y-1.5">
@@ -1081,7 +1084,7 @@
               <span class="cyber-input-icon">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
               </span>
-              <input type="text" id="form-name" required placeholder="Nama Anda" class="cyber-input">
+              <input type="text" id="form-name" name="name" required placeholder="Nama Anda" class="cyber-input">
             </div>
           </div>
 
@@ -1092,7 +1095,7 @@
               <span class="cyber-input-icon">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               </span>
-              <input type="email" id="form-email" required placeholder="nama@email.com" class="cyber-input">
+              <input type="email" id="form-email" name="email" required placeholder="nama@email.com" class="cyber-input">
             </div>
           </div>
 
@@ -1103,7 +1106,7 @@
               <span class="cyber-input-icon" style="top: 14px;">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
               </span>
-              <textarea id="form-message" rows="4" required placeholder="Tuliskan pesan atau kebutuhan Anda di sini..." class="cyber-textarea"></textarea>
+              <textarea id="form-message" name="message" rows="4" required placeholder="Tuliskan pesan atau kebutuhan Anda di sini..." class="cyber-textarea"></textarea>
             </div>
           </div>
 
@@ -1212,6 +1215,6 @@
   </div>
 
   <!-- Main Script -->
-  <script src="script.js?v=27"></script>
+  <script src="script.js?v=28"></script>
 </body>
 </html>
