@@ -141,10 +141,10 @@
           <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
         </button>
 
-        <!-- Print CV Button (Icon-Only) -->
-        <button class="action-print-cv nav-action-pill" title="Cetak / Simpan CV PDF Resmi" aria-label="Cetak CV">
-          <svg class="w-4 h-4 text-[#d7fc04]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-        </button>
+        <!-- Download CV Button (Icon-Only in Capsule Dock) -->
+        <a href="CV.pdf" target="_blank" download="CV_Dharma_Mudita.pdf" class="action-print-cv nav-action-pill" title="Unduh CV PDF Resmi (Dharma Mudita)" aria-label="Unduh CV">
+          <svg class="w-4 h-4 text-[#d7fc04]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </a>
       </div>
 
     </nav>
@@ -179,9 +179,9 @@
       </div>
 
       <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-2">
-        <button class="action-print-cv flex-1 py-2 rounded-xl bg-white/10 text-xs font-semibold text-center flex items-center justify-center gap-1.5 cursor-pointer">
-          <i data-lucide="printer" class="w-3.5 h-3.5 text-[#d7fc04]"></i> Cetak CV
-        </button>
+        <a href="CV.pdf" target="_blank" download="CV_Dharma_Mudita.pdf" class="action-print-cv flex-1 py-2 rounded-xl bg-[#d7fc04]/15 border border-[#d7fc04]/40 text-xs font-semibold text-[#d7fc04] text-center flex items-center justify-center gap-1.5 cursor-pointer">
+          <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Unduh CV (PDF)
+        </a>
         <a href="https://github.com/dharmamudita" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 rounded-xl bg-[#0047ff] text-xs font-bold text-center flex items-center justify-center gap-1.5">
           <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
         </a>
@@ -365,10 +365,10 @@
               <span>Keahlian Manual vs AI</span>
             </a>
 
-            <button class="action-print-cv px-4 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-white/10 text-xs sm:text-sm flex items-center gap-2 transition-all">
-              <i data-lucide="download" class="w-4 h-4 text-[#d7fc04]"></i>
-              <span>Download CV PDF</span>
-            </button>
+            <a href="CV.pdf" target="_blank" download="CV_Dharma_Mudita.pdf" class="action-print-cv px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-100 border border-[#d7fc04]/50 hover:border-[#d7fc04] text-xs sm:text-sm flex items-center gap-2 transition-all hover:-translate-y-0.5 shadow-sm group">
+              <i data-lucide="file-down" class="w-4 h-4 text-[#d7fc04] group-hover:scale-110 transition-transform"></i>
+              <span class="font-semibold">Unduh CV Resmi (PDF)</span>
+            </a>
           </div>
 
         </div>
@@ -459,6 +459,14 @@
               <span class="text-slate-400">2019 - 2022</span>
             </div>
           </div>
+        </div>
+
+        <!-- Bento 3 / Download CV Full Banner -->
+        <div class="col-span-1 md:col-span-2 pt-3 flex justify-center">
+          <a href="CV.pdf" target="_blank" download="CV_Dharma_Mudita.pdf" class="action-print-cv canva-modal-btn-live flex items-center gap-2.5 text-xs sm:text-sm px-6 py-3.5 cursor-pointer shadow-lg hover:scale-[1.02] transition-transform">
+            <i data-lucide="file-down" class="w-4 h-4 text-slate-950"></i>
+            <span class="font-extrabold text-slate-950 tracking-wide">Unduh Dokumen Lengkap CV Resmi (PDF)</span>
+          </a>
         </div>
 
       </div>
