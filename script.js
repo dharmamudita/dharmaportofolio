@@ -619,16 +619,12 @@ function initContactActions() {
     });
   }
 
-  // Print CV Button
+  // CV Download / Open Button
   const printCVBtns = document.querySelectorAll('.action-print-cv');
   printCVBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
+    btn.addEventListener('click', () => {
       cyberAudio.click();
-      showToast('Menyiapkan CV', 'Membuka dialog cetak / simpan ke PDF...');
-      setTimeout(() => {
-        window.print();
-      }, 500);
+      showToast('CV PDF Resmi', 'Membuka dan mengunduh berkas CV Dharma Mudita...');
     });
   });
 }
