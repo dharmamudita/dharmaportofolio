@@ -1199,6 +1199,112 @@ body {
   transform: translateY(0);
 }
 
+/* ==========================================================================
+   MOBILE RESPONSIVENESS OPTIMIZATIONS (Smartphones & Small Screens: 320px - 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* Ultra-Compact Dock on Mobile */
+  .pill-navbar {
+    top: 10px;
+    padding: 5px 8px;
+    max-width: calc(100% - 16px);
+    border-width: 1.5px;
+    gap: 6px;
+  }
+
+  .nav-segmented-pill {
+    padding: 3px 5px;
+    gap: 4px;
+  }
+
+  .nav-link-pill {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-link-pill svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .nav-action-pill {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-action-pill svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Hero Adjustments on Mobile */
+  .canva-name-badge {
+    padding: 6px 16px;
+    border-width: 2px;
+  }
+
+  .canva-github-badge {
+    padding: 6px 16px;
+    font-size: 12px;
+  }
+
+  /* Bento & Content Spacing */
+  .glass-panel {
+    border-radius: 16px;
+  }
+
+  .contact-cyber-card {
+    padding: 20px 14px;
+    border-radius: 20px;
+  }
+
+  /* Social Badges Grid in Footer */
+  .canva-social-badge {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Modal Fit & Scroll on Mobile */
+  .modal-content-box {
+    padding: 16px;
+    border-radius: 18px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .pill-navbar {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  .nav-segmented-pill {
+    padding: 2px 3px;
+    gap: 2px;
+  }
+
+  .nav-link-pill {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-link-pill svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .nav-action-pill {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-action-pill svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
 /* -------------------------------- Print Styles -------------------------------- */
 @media print {
   #particle-canvas,
