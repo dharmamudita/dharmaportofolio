@@ -1,0 +1,1237 @@
+/* ==========================================================================
+   DHARMA MUDITA - PORTFOLIO DESIGN SYSTEM & STYLES (V3)
+   Theme: Elegant Royal Navy & Deep Cobalt with Vibrant Neon Lime Accents
+   Features: HeartGuard-inspired Capsule Pill Navbar, Ultra-Responsive Mobile View
+   ========================================================================== */
+
+:root {
+  /* CV Inspired Palette */
+  --bg-main: #050a16;
+  --bg-surface: #091226;
+  --bg-card: rgba(11, 21, 45, 0.72);
+  --bg-card-hover: rgba(16, 30, 64, 0.88);
+  
+  /* Royal Blue & Cobalt */
+  --color-royal-blue: #0047ff;
+  --color-cobalt: #1d4ed8;
+  --color-sky: #38bdf8;
+  
+  /* CV Signature Neon Lime */
+  --color-neon-lime: #d7fc04;
+  --color-neon-yellow: #e8ff19;
+  --color-lime-soft: #f0fd71;
+  
+  /* Neutrals & Glass */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-sub: #64748b;
+  --border-glass: rgba(255, 255, 255, 0.09);
+  --border-royal: rgba(0, 71, 255, 0.35);
+  --border-lime: rgba(215, 252, 4, 0.4);
+
+  /* Gradients */
+  --grad-royal: linear-gradient(135deg, #0047ff 0%, #0284c7 100%);
+  --grad-lime: linear-gradient(135deg, #d7fc04 0%, #a3e635 100%);
+  --grad-navbar-active: linear-gradient(135deg, #0047ff 0%, #1d4ed8 100%);
+
+  /* Shadow & Glow */
+  --glow-royal: 0 0 28px rgba(0, 71, 255, 0.3);
+  --glow-lime: 0 0 24px rgba(215, 252, 4, 0.35);
+  --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+}
+
+/* -------------------------------- Base & Reset -------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(0, 71, 255, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(215, 252, 4, 0.05) 0%, transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px;
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #050a16;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 71, 255, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-royal-blue);
+}
+
+::selection {
+  background: rgba(215, 252, 4, 0.3);
+  color: #ffffff;
+}
+
+/* -------------------------------- Ambient & Canvas -------------------------------- */
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.28;
+}
+
+.ambient-glow-1 {
+  width: 600px;
+  height: 600px;
+  top: -5%;
+  left: -5%;
+  background: radial-gradient(circle, rgba(0, 71, 255, 0.45) 0%, transparent 70%);
+  animation: floatOrb 18s ease-in-out infinite alternate;
+}
+
+.ambient-glow-2 {
+  width: 550px;
+  height: 550px;
+  top: 45%;
+  right: -5%;
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.4) 0%, rgba(215, 252, 4, 0.12) 70%, transparent 80%);
+  animation: floatOrb 22s ease-in-out infinite alternate-reverse;
+}
+
+#cursor-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 71, 255, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: transform 0.08s ease-out;
+}
+
+/* -------------------------------- Glassmorphism Core -------------------------------- */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.glass-panel:hover {
+  border-color: rgba(0, 71, 255, 0.4);
+  box-shadow: 0 25px 50px -15px rgba(0, 71, 255, 0.2), var(--shadow-card);
+}
+
+/* ==========================================================================
+   CANVA-STYLE GRAPHIC ELEMENTS & ACCENTS
+   Authentic design assets: Washi Tape, Sticky Memo Notes, Dot Matrix,
+   Registration Crosshairs, Corner Mounts, Graphic Stamps, and Highlighter
+   ========================================================================== */
+
+/* Canva Washi / Masking Tape */
+.canva-tape {
+  position: absolute;
+  z-index: 15;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+}
+
+.canva-tape-strip {
+  height: 22px;
+  width: 90px;
+  clip-path: polygon(3% 0%, 97% 0%, 100% 50%, 97% 100%, 3% 100%, 0% 50%);
+}
+
+.canva-tape-blue {
+  background: rgba(0, 71, 255, 0.82);
+  border-top: 1px dashed rgba(255, 255, 255, 0.35);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.canva-tape-lime {
+  background: rgba(215, 252, 4, 0.88);
+  border-top: 1px dashed rgba(5, 10, 22, 0.4);
+  border-bottom: 1px dashed rgba(5, 10, 22, 0.4);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.canva-tape-sky {
+  background: rgba(56, 189, 248, 0.82);
+  border-top: 1px dashed rgba(255, 255, 255, 0.4);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.canva-tape-top-center {
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+
+.canva-tape-top-left {
+  top: -10px;
+  left: 24px;
+  transform: rotate(-6deg);
+}
+
+.canva-tape-top-right {
+  top: -10px;
+  right: 24px;
+  transform: rotate(5.5deg);
+}
+
+/* Legacy cv-tape fallback */
+.cv-tape {
+  position: relative;
+}
+
+.cv-tape::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  width: 75px;
+  height: 20px;
+  background: rgba(0, 71, 255, 0.85);
+  transform: rotate(-4deg);
+  clip-path: polygon(4% 0%, 96% 0%, 100% 50%, 96% 100%, 4% 100%, 0% 50%);
+  border-top: 1px dashed rgba(255, 255, 255, 0.35);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* Canva Sticker Pills with Organic Hand-Drawn Wavy Border */
+.cv-sticker {
+  display: inline-block;
+  background: var(--color-neon-lime);
+  color: #050a16;
+  font-weight: 800;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 0.05em;
+  padding: 5px 16px;
+  /* Distinct wavy/sketch border so border lines are not straight */
+  border: 2px solid #050a16;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 0 4px 15px rgba(215, 252, 4, 0.4);
+  transform: rotate(-1.8deg);
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+}
+
+.cv-sticker:hover {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 6px 22px rgba(215, 252, 4, 0.6);
+}
+
+.cv-sticker-blue {
+  background: var(--color-royal-blue);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 0 4px 15px rgba(0, 71, 255, 0.4);
+  transform: rotate(1.5deg);
+}
+
+.cv-sticker-blue:hover {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 71, 255, 0.6);
+}
+
+/* Canva Sticky Memo Note Card */
+.canva-memo-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(14, 28, 62, 0.95), rgba(7, 15, 34, 0.98));
+  border: 1px solid rgba(215, 252, 4, 0.45);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 16px 35px -8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(215, 252, 4, 0.12);
+  transform: rotate(-1.2deg);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.canva-memo-card:hover {
+  transform: rotate(0deg) translateY(-2px) scale(1.01);
+  box-shadow: 0 20px 45px -8px rgba(0, 0, 0, 0.7), 0 0 28px rgba(215, 252, 4, 0.25);
+  border-color: var(--color-neon-lime);
+}
+
+.canva-paperclip {
+  position: absolute;
+  top: -14px;
+  left: 20px;
+  width: 22px;
+  height: 38px;
+  z-index: 16;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Dot Matrix Plate */
+.canva-dot-grid {
+  position: absolute;
+  background-image: radial-gradient(rgba(56, 189, 248, 0.35) 1.5px, transparent 1.5px);
+  background-size: 13px 13px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+/* Geometric Registration Crosshairs (+) */
+.canva-crosshair {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.45;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.canva-crosshair::before,
+.canva-crosshair::after {
+  content: '';
+  position: absolute;
+  background: var(--color-sky);
+  border-radius: 1px;
+}
+
+.canva-crosshair::before {
+  top: 6px;
+  left: 0;
+  width: 14px;
+  height: 2px;
+}
+
+.canva-crosshair::after {
+  top: 0;
+  left: 6px;
+  width: 2px;
+  height: 14px;
+}
+
+.glass-panel:hover .canva-crosshair {
+  opacity: 0.9;
+  transform: rotate(90deg);
+}
+
+.canva-crosshair-lime::before,
+.canva-crosshair-lime::after {
+  background: var(--color-neon-lime);
+}
+
+/* Canva Graphic Stamp Badge with Organic Wavy Sketch Border */
+.canva-stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(0, 71, 255, 0.18);
+  border: 1.5px solid rgba(56, 189, 248, 0.7);
+  color: #38bdf8;
+  box-shadow: inset 0 0 10px rgba(0, 71, 255, 0.2);
+  transition: all 0.25s ease;
+}
+
+.canva-stamp-lime {
+  background: rgba(215, 252, 4, 0.14);
+  border: 1.8px solid var(--color-neon-lime);
+  color: var(--color-neon-lime);
+  box-shadow: inset 0 0 10px rgba(215, 252, 4, 0.15), 0 0 12px rgba(215, 252, 4, 0.15);
+}
+
+/* Canva Corner Photo Mounts */
+.canva-photo-mount-tl {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 22px;
+  height: 22px;
+  border-top: 3px solid var(--color-neon-lime);
+  border-left: 3px solid var(--color-neon-lime);
+  z-index: 8;
+  pointer-events: none;
+}
+
+.canva-photo-mount-br {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
+  border-bottom: 3px solid var(--color-neon-lime);
+  border-right: 3px solid var(--color-neon-lime);
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* Canva Highlighter Brush Stroke */
+.canva-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.canva-highlight::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: 2px;
+  height: 38%;
+  background: rgba(215, 252, 4, 0.32);
+  border-radius: 4px;
+  z-index: -1;
+  transform: rotate(-0.6deg);
+}
+
+/* Canva Floating Micro Tag with Organic Border */
+.canva-floating-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(9, 18, 38, 0.95);
+  border: 1.5px solid var(--color-neon-lime);
+  color: var(--color-neon-lime);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), 0 0 10px rgba(215, 252, 4, 0.2);
+}
+
+/* Canva Short Sketch Pill (for Section Headers & Categories) */
+.canva-sketch-pill {
+  display: inline-block;
+  padding: 4px 14px;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-neon-lime);
+  background: rgba(9, 18, 38, 0.9);
+  border: 1.8px solid var(--color-neon-lime);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 0 0 14px rgba(215, 252, 4, 0.25);
+  transform: rotate(-1deg);
+  transition: all 0.25s ease;
+}
+
+.canva-sketch-pill:hover {
+  transform: rotate(0deg) scale(1.05);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(215, 252, 4, 0.5);
+}
+
+/* Canva Organic Hand-Drawn Social Media Badges in Footer */
+.canva-social-badge {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 18, 38, 0.92);
+  color: #f1f5f9;
+  text-decoration: none;
+  /* Organic wavy sketch border in signature web yellow */
+  border: 2px solid var(--color-neon-lime);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.6), 0 0 12px rgba(215, 252, 4, 0.2);
+  transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  position: relative;
+}
+
+.canva-social-badge:nth-child(1) { transform: rotate(-3deg); }
+.canva-social-badge:nth-child(2) { transform: rotate(2.5deg); }
+.canva-social-badge:nth-child(3) { transform: rotate(-2deg); }
+.canva-social-badge:nth-child(4) { transform: rotate(3deg); }
+.canva-social-badge:nth-child(5) { transform: rotate(-2.5deg); }
+.canva-social-badge:nth-child(6) { transform: rotate(2deg); }
+
+.canva-social-badge:hover {
+  transform: rotate(0deg) scale(1.18) translateY(-4px);
+  border-color: #ffffff;
+  color: #ffffff;
+  background: rgba(14, 28, 62, 0.98);
+  box-shadow: 0 10px 24px -2px rgba(0, 0, 0, 0.8), 0 0 24px rgba(215, 252, 4, 0.6);
+}
+
+.canva-social-badge:hover svg {
+  filter: drop-shadow(0 0 6px rgba(215, 252, 4, 0.7));
+}
+
+/* Canva Organic Hand-Drawn Yellow GitHub Badge */
+.canva-github-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 22px;
+  background: rgba(9, 18, 38, 0.95);
+  color: var(--color-neon-lime);
+  text-decoration: none;
+  /* Distinct wavy/sketch border with signature yellow color */
+  border: 2.5px solid var(--color-neon-lime);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  box-shadow: 0 10px 24px -5px rgba(0, 0, 0, 0.6), 0 0 18px rgba(215, 252, 4, 0.28);
+  transform: rotate(-2.2deg);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  position: relative;
+  z-index: 20;
+}
+
+.canva-github-badge:hover {
+  transform: rotate(0deg) scale(1.07);
+  background: rgba(14, 28, 62, 0.98);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 14px 30px -4px rgba(0, 0, 0, 0.8), 0 0 28px rgba(215, 252, 4, 0.55);
+}
+
+.canva-github-badge:hover svg {
+  color: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(215, 252, 4, 0.8));
+}
+
+/* Canva Organic Hand-Drawn Hero Name Badge */
+.canva-name-badge {
+  display: inline-block;
+  padding: 8px 26px;
+  background: rgba(9, 18, 38, 0.88);
+  border: 2.5px solid var(--color-neon-lime);
+  border-radius: 255px 20px 225px 20px / 20px 225px 20px 255px;
+  box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.6), 0 0 24px rgba(215, 252, 4, 0.28);
+  transform: rotate(-0.8deg);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: relative;
+}
+
+.canva-name-badge:hover {
+  transform: rotate(0deg) scale(1.02);
+  border-color: #ffffff;
+  box-shadow: 0 16px 36px -5px rgba(0, 0, 0, 0.7), 0 0 35px rgba(215, 252, 4, 0.5);
+}
+
+/* Canva Organic Hand-Drawn Footer Name Badge */
+.canva-footer-name-badge {
+  display: inline-block;
+  padding: 5px 18px;
+  background: rgba(9, 18, 38, 0.92);
+  border: 2px solid var(--color-neon-lime);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 0 4px 15px rgba(215, 252, 4, 0.25);
+  transform: rotate(-1.5deg);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.canva-footer-name-badge:hover {
+  transform: rotate(0deg) scale(1.05);
+  border-color: #ffffff;
+  box-shadow: 0 6px 22px rgba(215, 252, 4, 0.5);
+}
+
+/* Canva Organic Hand-Drawn Pas Foto Badge */
+.canva-pasfoto-badge {
+  padding: 4px 12px;
+  background: rgba(7, 14, 32, 0.95);
+  border: 2px solid var(--color-neon-lime);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 14px rgba(215, 252, 4, 0.3);
+  transform: rotate(1.8deg);
+  transition: all 0.25s ease;
+}
+
+.canva-pasfoto-badge:hover {
+  transform: rotate(0deg) scale(1.06);
+  border-color: #ffffff;
+  box-shadow: 0 6px 20px rgba(215, 252, 4, 0.5);
+}
+
+/* -------------------------------- High-End Pill Navbar (Organic Hand-Drawn Sketch Dock) -------------------------------- */
+.pill-navbar {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  background: rgba(7, 14, 32, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  /* Organic hand-drawn sketch border in signature neon lime / yellow */
+  border: 2px solid var(--color-neon-lime);
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  padding: 8px 24px;
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.75), 0 0 24px rgba(215, 252, 4, 0.28);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.pill-navbar:hover {
+  border-color: #ffffff;
+  box-shadow: 0 22px 50px -8px rgba(0, 0, 0, 0.8), 0 0 35px rgba(215, 252, 4, 0.5);
+}
+
+/* Center Segmented Capsule */
+.nav-segmented-pill {
+  background: rgba(3, 7, 18, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.nav-link-pill {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  position: relative;
+  will-change: transform;
+}
+
+.nav-link-pill:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.nav-link-pill.active {
+  color: #ffffff;
+  background: var(--grad-navbar-active);
+  box-shadow: 0 4px 14px rgba(0, 71, 255, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.nav-action-pill {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.nav-action-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Mobile Dropdown Menu */
+#mobile-dropdown {
+  position: fixed;
+  top: 76px;
+  left: 16px;
+  right: 16px;
+  z-index: 99;
+  background: rgba(7, 14, 32, 0.96);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 71, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px) scale(0.97);
+}
+
+#mobile-dropdown.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.mobile-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.mobile-nav-item:hover,
+.mobile-nav-item.active {
+  background: rgba(0, 71, 255, 0.2);
+  color: #38bdf8;
+  border: 1px solid rgba(0, 71, 255, 0.3);
+}
+
+/* -------------------------------- Typography -------------------------------- */
+.font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Zero-Layout-Shift Typewriter Container */
+.typewriter-wrapper {
+  min-height: 2.8rem;
+  display: flex;
+  align-items: center;
+  contain: layout;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .typewriter-wrapper {
+    min-height: 3.2rem;
+  }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  background-color: var(--color-neon-lime);
+  margin-left: 3px;
+  vertical-align: middle;
+  animation: blinkCursor 0.9s infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* -------------------------------- Animations -------------------------------- */
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -25px) scale(1.06); }
+  100% { transform: translate(-25px, 30px) scale(0.96); }
+}
+
+@keyframes liveDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.4; }
+}
+
+.animate-live-dot {
+  animation: liveDot 1.8s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-1 { animation: floatBadge 4s ease-in-out infinite; }
+
+/* -------------------------------- Dual-Power Matrix Switcher -------------------------------- */
+.dual-toggle-btn {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dual-toggle-btn.active {
+  background: var(--color-neon-lime);
+  color: #050a16;
+  font-weight: 800;
+  box-shadow: 0 0 20px rgba(215, 252, 4, 0.4);
+}
+
+.dual-toggle-btn.active-royal {
+  background: var(--color-royal-blue);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 0 20px rgba(0, 71, 255, 0.45);
+}
+
+/* 3D Tilt */
+.tilt-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* -------------------------------- Project Cards & Filters -------------------------------- */
+.project-filter-btn {
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+
+.project-filter-btn.active {
+  background: var(--color-neon-lime);
+  color: #050a16;
+  font-weight: 800;
+  border: 1.5px solid #050a16;
+  border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px;
+  box-shadow: 0 4px 14px rgba(215, 252, 4, 0.4);
+  transform: rotate(-1deg);
+}
+
+.project-filter-btn:not(.active):hover {
+  border-color: rgba(215, 252, 4, 0.5);
+  color: #ffffff;
+  border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px;
+}
+
+.project-card {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+.project-card:hover .project-img {
+  transform: scale(1.04);
+}
+
+.project-img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* -------------------------------- Modal -------------------------------- */
+.modal-backdrop {
+  background: rgba(5, 10, 22, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content-box {
+  transform: scale(0.95) translateY(18px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Organic hand-drawn sketch border in signature neon lime */
+  border: 2px solid var(--color-neon-lime);
+  border-radius: 255px 20px 225px 20px / 20px 225px 20px 255px;
+  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.85), 0 0 30px rgba(215, 252, 4, 0.28);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+.modal-backdrop.open .modal-content-box {
+  transform: scale(1) translateY(0);
+}
+
+/* Canva Modal Action Buttons & Tags */
+.canva-tech-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(9, 18, 38, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 255px 8px 225px 8px / 8px 225px 8px 255px;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+.canva-modal-btn-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  background: var(--color-neon-lime);
+  color: #050a16;
+  font-weight: 800;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12.5px;
+  text-decoration: none;
+  border: 2px solid #050a16;
+  border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px;
+  box-shadow: 0 4px 15px rgba(215, 252, 4, 0.4);
+  transform: rotate(-1deg);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.canva-modal-btn-live:hover {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 6px 22px rgba(215, 252, 4, 0.6);
+  background: #e8ff19;
+}
+
+.canva-modal-btn-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: rgba(9, 18, 38, 0.9);
+  color: #f1f5f9;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12.5px;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px;
+  transform: rotate(1deg);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.canva-modal-btn-code:hover {
+  transform: rotate(0deg) scale(1.05);
+  border-color: var(--color-neon-lime);
+  color: var(--color-neon-lime);
+  box-shadow: 0 0 16px rgba(215, 252, 4, 0.3);
+}
+
+/* -------------------------------- Toast -------------------------------- */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  background: rgba(7, 14, 32, 0.95);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(215, 252, 4, 0.35);
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(215, 252, 4, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(120%);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast.show {
+  transform: translateX(0);
+}
+
+/* -------------------------------- Mobile Specific Tweaks -------------------------------- */
+@media (max-width: 640px) {
+  .pill-navbar {
+    top: 12px;
+    width: calc(100% - 20px);
+    min-width: unset;
+    padding: 6px 14px;
+    gap: 6px;
+  }
+
+  .nav-segmented-pill {
+    padding: 3px 6px;
+    gap: 3px;
+  }
+
+  .nav-link-pill {
+    width: 33px;
+    height: 33px;
+  }
+
+  .nav-action-pill {
+    width: 33px;
+    height: 33px;
+  }
+
+  .cv-sticker {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  .dual-toggle-btn {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+}
+
+/* -------------------------------- High-Tech Cyber Contact Card -------------------------------- */
+@keyframes cyberBorderRotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.contact-cyber-card {
+  position: relative;
+  border-radius: 24px;
+  background: rgba(9, 18, 38, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 30px 26px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 71, 255, 0.22);
+  border: 1px solid rgba(0, 71, 255, 0.35);
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+.contact-cyber-card:hover {
+  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9), 0 0 50px rgba(0, 71, 255, 0.35), 0 0 20px rgba(215, 252, 4, 0.15);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+/* Neon animated border glow top strip */
+.contact-cyber-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0047ff, #38bdf8, #d7fc04, #0047ff);
+  background-size: 300% 100%;
+  animation: cyberBorderRotate 5s linear infinite;
+  z-index: 2;
+}
+
+/* HUD Cyber Corner Accents */
+.cyber-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cyber-corner-tl {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid var(--color-neon-lime);
+  border-left: 2px solid var(--color-neon-lime);
+}
+
+.cyber-corner-tr {
+  top: 10px;
+  right: 10px;
+  border-top: 2px solid var(--color-sky);
+  border-right: 2px solid var(--color-sky);
+}
+
+.cyber-corner-bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom: 2px solid var(--color-royal-blue);
+  border-left: 2px solid var(--color-royal-blue);
+}
+
+.cyber-corner-br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid var(--color-neon-lime);
+  border-right: 2px solid var(--color-neon-lime);
+}
+
+/* Form input styling inside cyber card */
+.cyber-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cyber-input-icon {
+  position: absolute;
+  left: 14px;
+  pointer-events: none;
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.cyber-input-group:focus-within .cyber-input-icon {
+  color: var(--color-neon-lime);
+}
+
+.cyber-input {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  background: rgba(5, 10, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: #f8fafc;
+  font-size: 13.5px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.cyber-input:focus {
+  border-color: var(--color-neon-lime);
+  background: rgba(7, 14, 32, 0.95);
+  box-shadow: 0 0 15px rgba(215, 252, 4, 0.25), inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.cyber-textarea {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  background: rgba(5, 10, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: #f8fafc;
+  font-size: 13.5px;
+  outline: none;
+  resize: vertical;
+  min-height: 105px;
+  transition: all 0.25s ease;
+}
+
+.cyber-textarea:focus {
+  border-color: var(--color-neon-lime);
+  background: rgba(7, 14, 32, 0.95);
+  box-shadow: 0 0 15px rgba(215, 252, 4, 0.25), inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.cyber-btn-whatsapp,
+.cyber-btn-email {
+  position: relative;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #d7fc04 0%, #a3e635 100%);
+  color: #050a16;
+  font-weight: 800;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 0.02em;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 25px rgba(215, 252, 4, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyber-btn-whatsapp:hover,
+.cyber-btn-email:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(215, 252, 4, 0.5);
+  background: linear-gradient(135deg, #e8ff19 0%, #bbf443 100%);
+}
+
+.cyber-btn-whatsapp:active,
+.cyber-btn-email:active {
+  transform: translateY(0);
+}
+
+/* -------------------------------- Print Styles -------------------------------- */
+@media print {
+  #particle-canvas,
+  #cursor-spotlight,
+  .ambient-glow,
+  .pill-navbar,
+  #mobile-dropdown,
+  #contact-form-container,
+  #modal-project,
+  #toast-container,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt !important;
+  }
+
+  .glass-panel {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+    page-break-inside: avoid;
+  }
+
+  .cv-sticker {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+}
