@@ -1,10 +1,3 @@
-/**
- * DHARMA MUDITA - PORTFOLIO INTERACTIVE LOGIC (V3)
- * Features: HeartGuard-inspired Capsule Pill Nav, Mobile touch menu, Audio synth,
- * Real projects (HeartGuard AI, Portal SPPG, MerahPutih-Mart, Video Showreel),
- * Dual-Power switcher, and WhatsApp direct integration.
- */
-
 // ------------------------------ Audio Synthesizer ------------------------------
 class CyberAudio {
   constructor() {
@@ -110,6 +103,8 @@ function initParticleCanvas() {
     particles.push(new Particle());
   }
 
+  let frame;
+  let resumeTimer;
   function animate() {
     ctx.clearRect(0, 0, width, height);
 
@@ -135,56 +130,18 @@ function initParticleCanvas() {
       p.draw();
     });
 
-    requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
   }
 
+  // Keep the last particle frame visible while the browser scrolls.
+  window.addEventListener('scroll', () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      frame = requestAnimationFrame(animate);
+    }, 140);
+  }, { passive: true });
   animate();
-}
-
-// ------------------------------ Typewriter Text ------------------------------
-function initTypewriter() {
-  const target = document.getElementById('typewriter-text');
-  if (!target) return;
-
-  const phrases = [
-    'Full-Stack & Agentic AI Engineer',
-    'Hybrid Video & Photo Editor',
-    'Microsoft Office Specialist'
-  ];
-
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  const typeSpeed = 75;
-  const backSpeed = 40;
-  const pauseTime = 1900;
-
-  function type() {
-    const currentPhrase = phrases[phraseIndex];
-    if (isDeleting) {
-      const nextText = currentPhrase.substring(0, charIndex - 1);
-      target.innerHTML = nextText || '&nbsp;';
-      charIndex--;
-    } else {
-      target.textContent = currentPhrase.substring(0, charIndex + 1);
-      charIndex++;
-    }
-
-    let delay = isDeleting ? backSpeed : typeSpeed;
-
-    if (!isDeleting && charIndex === currentPhrase.length) {
-      delay = pauseTime;
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      delay = 350;
-    }
-
-    setTimeout(type, delay);
-  }
-
-  type();
 }
 
 // ------------------------------ Mouse Spotlight ------------------------------
@@ -223,146 +180,315 @@ function init3DTilt() {
   });
 }
 
-// ------------------------------ Dual-Power Skill Switcher ------------------------------
-function initDualPowerMatrix() {
-  const buttons = document.querySelectorAll('.dual-toggle-btn');
-  const skillCards = document.querySelectorAll('.skill-card');
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-mode');
-
-      cyberAudio.switchMode();
-
-      buttons.forEach(b => {
-        b.classList.remove('active', 'active-royal');
-      });
-
-      if (mode === 'manual') {
-        btn.classList.add('active-royal');
-      } else {
-        btn.classList.add('active');
-      }
-
-      skillCards.forEach(card => {
-        const manualSide = card.querySelector('.skill-manual-side');
-        const aiSide = card.querySelector('.skill-ai-side');
-        const statusBadge = card.querySelector('.skill-power-badge');
-
-        if (mode === 'manual') {
-          manualSide.classList.remove('opacity-40', 'scale-98');
-          manualSide.classList.add('ring-1', 'ring-blue-500/50', 'bg-blue-950/30');
-          aiSide.classList.add('opacity-40', 'scale-98');
-          aiSide.classList.remove('ring-1', 'ring-lime-400/50', 'bg-lime-950/30');
-          if (statusBadge) {
-            statusBadge.innerHTML = '<i data-lucide="wrench" class="w-3 h-3 text-blue-400"></i><span class="text-blue-300">Manual Craftsmanship Active</span>';
-          }
-        } else if (mode === 'ai') {
-          aiSide.classList.remove('opacity-40', 'scale-98');
-          aiSide.classList.add('ring-1', 'ring-lime-400/60', 'bg-lime-950/20');
-          manualSide.classList.add('opacity-40', 'scale-98');
-          manualSide.classList.remove('ring-1', 'ring-blue-500/50', 'bg-blue-950/30');
-          if (statusBadge) {
-            statusBadge.innerHTML = '<i data-lucide="sparkles" class="w-3 h-3 text-lime-400"></i><span class="text-lime-300">10x AI Augmented Power</span>';
-          }
-        } else {
-          // Sinergi
-          manualSide.classList.remove('opacity-40', 'scale-98', 'ring-1', 'ring-blue-500/50', 'bg-blue-950/30');
-          aiSide.classList.remove('opacity-40', 'scale-98', 'ring-1', 'ring-lime-400/60', 'bg-lime-950/20');
-          if (statusBadge) {
-            statusBadge.innerHTML = '<i data-lucide="zap" class="w-3 h-3 text-lime-400"></i><span class="text-slate-200">Dual-Power Synergy Active</span>';
-          }
-        }
-      });
-
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+function initFilters(selector, apply) {
+  const buttons = document.querySelectorAll(selector);
+  function select(button) {
+    buttons.forEach(item => {
+      item.classList.toggle('active', item === button);
+      item.setAttribute('aria-pressed', String(item === button));
     });
+    apply(button.dataset.filter);
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    cyberAudio.click();
+    select(button);
+  }));
+  select(buttons[0]);
+}
+
+function initSkills() {
+  const list = document.getElementById('tool-list');
+  const tools = [...list.children];
+  const more = document.getElementById('more-skills');
+  const narrow = matchMedia('(max-width: 1023px)');
+  let matches = tools;
+  let expanded = false;
+  function render() {
+    const limit = narrow.matches ? 12 : 18;
+    const visible = expanded ? matches : matches.slice(0, limit);
+    list.dataset.visible = visible.length;
+    tools.forEach(tool => { tool.hidden = !visible.includes(tool); });
+    more.hidden = matches.length <= limit;
+    more.setAttribute('aria-expanded', String(expanded));
+    more.children[0].hidden = expanded;
+    more.children[1].hidden = !expanded;
+  }
+
+  initFilters('.skill-filters button', category => {
+    matches = tools.filter(tool => category === 'all' || tool.dataset.skill.split(' ').includes(category));
+    expanded = false;
+    render();
+  });
+  more.addEventListener('click', () => {
+    expanded = !expanded;
+    render();
+    if (!expanded && more.getBoundingClientRect().top < 85) {
+      document.querySelector('.skill-filters').scrollIntoView({ block: 'start' });
+    }
+  });
+  narrow.addEventListener('change', () => {
+    expanded = false;
+    render();
   });
 }
 
-// ------------------------------ Real Projects Data (HeartGuard AI, Portal SPPG, WaqfChain, YouTube Video) ------------------------------
+function translate(id, en) {
+  return document.documentElement.lang === 'en' ? en : id;
+}
+
+function initLanguage() {
+  const toggle = document.getElementById('language');
+  const labels = {
+    'Navigasi utama': 'Main navigation', 'Navigasi bawah': 'Footer navigation',
+    'Profil': 'Profile', 'Proyek': 'Projects', 'Keahlian': 'Skills', 'Pengalaman': 'Experience',
+    'Kontak': 'Contact', 'Efek suara': 'Sound effects', 'Unduh CV': 'Download CV',
+    'Unduh CV PDF (Dharma Mudita)': 'Download CV (Dharma Mudita)',
+    'Kirim Pesan': 'Send message', 'Salin Link Portofolio': 'Copy portfolio link',
+    'Bagikan': 'Share', 'Buka Profil GitHub Dharma Mudita': 'Open Dharma Mudita’s GitHub profile',
+    'Filter keahlian': 'Filter skills', 'Filter proyek': 'Filter projects', 'Halaman proyek': 'Project pages',
+    'WaqfChain - Platform Wakaf Digital Transparan': 'WaqfChain - Digital waqf platform',
+    'Nama Anda': 'Your name', 'nama@email.com': 'name@example.com',
+    'Tuliskan pesan atau kebutuhan Anda di sini...': 'Tell me about your project...',
+    'Tutup Modal': 'Close dialog', 'Tutup': 'Close', 'Teknologi dan alat': 'Tools and technologies',
+    'Kembali ke atas': 'Back to top', 'Pratinjau proyek': 'Project preview'
+  };
+  const attributes = [];
+  document.querySelectorAll('[aria-label], [title], [placeholder], [alt]').forEach(el => {
+    for (const key of ['aria-label', 'title', 'placeholder', 'alt']) {
+      const original = el.getAttribute(key);
+      if (!original) continue;
+      const english = labels[original] || (original.startsWith('Beranda ') && original.slice(8) + ' homepage');
+      if (english) attributes.push({ el, key, original, english });
+    }
+  });
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.dataset.id ??= el.textContent;
+      el.textContent = translate(el.dataset.id, el.dataset.en);
+    });
+    attributes.forEach(({ el, key, original, english }) => el.setAttribute(key, translate(original, english)));
+    toggle.lang = translate('en', 'id');
+    toggle.textContent = toggle.lang.toUpperCase();
+    toggle.title = translate('Switch to English', 'Ganti ke Bahasa Indonesia');
+    toggle.setAttribute('aria-label', toggle.title);
+  }
+  let saved;
+  try { saved = localStorage.getItem('portfolio-language'); } catch {}
+  apply(saved === 'en' ? 'en' : 'id');
+  toggle.addEventListener('click', () => {
+    apply(toggle.lang);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      toggle.animate([{ transform: 'translateY(3px)', opacity: .5 }, { transform: 'none', opacity: 1 }], 240);
+    }
+    try { localStorage.setItem('portfolio-language', document.documentElement.lang); } catch {}
+  });
+}
+
+function initPageControls() {
+  const back = document.getElementById('return-top');
+  const progress = document.getElementById('reading-progress');
+  function update() {
+    const height = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, scrollY / (height || 1))) + ')';
+    const hideBack = scrollY < innerHeight * 0.85;
+    if (back.hidden !== hideBack) back.hidden = hideBack;
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  new ResizeObserver(update).observe(document.body);
+  update();
+  document.querySelectorAll('.nav-link-pill').forEach(link => {
+    let hide;
+    link.addEventListener('click', () => {
+      document.querySelectorAll('.show-hint').forEach(item => item.classList.remove('show-hint'));
+      link.classList.add('show-hint');
+      clearTimeout(hide);
+      hide = setTimeout(() => link.classList.remove('show-hint'), 1100);
+    });
+  });
+  document.querySelectorAll('.project-img').forEach(img => {
+    const done = () => img.parentElement.classList.remove('loading-image');
+    if (img.complete) return;
+    img.parentElement.classList.add('loading-image');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
+  document.getElementById('copy-email').addEventListener('click', async () => {
+    const address = document.querySelector('#contact a[href^="mailto:"]').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(address);
+      showToast(translate('Email disalin', 'Email copied'), address);
+    } catch {
+      showToast(translate('Salin alamat ini', 'Copy this address'), address, 'info');
+    }
+  });
+}
+
 const projectsData = {
+  'sman2': {
+    title: 'SMA Negeri 2 Buay Bahuga',
+    subtitle: 'Portal sekolah di Kabupaten Way Kanan',
+    badge: 'Pendidikan',
+    image: 'assets/projects/sman2.webp',
+    description: 'Pengunjung dapat melihat profil, kurikulum, dan lokasi sekolah. Siswa dan guru dapat membuka dasbor dan sistem pembelajaran daring langsung dari beranda.',
+    subtitleEn: 'School portal for Way Kanan Regency',
+    descriptionEn: 'Visitors can explore the school profile, curriculum, and location. Students and teachers can open the dashboard and online learning platform from the home page.',
+    techStack: ['Next.js', 'LMS'],
+    liveLink: 'https://www.sman2buaybahuga.sch.id/'
+  },
+  'standout': {
+    title: 'Standout Barbershop',
+    subtitle: 'Studio cukur pria di Bandar Lampung',
+    badge: 'Bisnis lokal',
+    image: 'assets/projects/standout.webp',
+    description: 'Pelanggan dapat melihat referensi gaya rambut dan galeri studio, memeriksa lokasi serta jam buka, lalu menghubungi barbershop untuk memesan kursi.',
+    subtitleEn: 'Men’s barbershop in Bandar Lampung',
+    descriptionEn: 'Clients can browse haircuts and photos of the studio, check opening hours and directions, and contact the team to reserve a chair.',
+    techStack: ['Next.js', 'Reservasi'],
+    liveLink: 'https://standoutbarbershop.vercel.app/'
+  },
+  'vonetis': {
+    title: 'VONETIS',
+    subtitle: 'Katalog layanan kreatif dan akademik',
+    badge: 'Jasa digital',
+    image: 'assets/projects/vonetis.webp',
+    description: 'Pengunjung dapat membandingkan layanan dan harga awal, mulai dari pembuatan situs hingga produksi visual berbasis AI, lalu mendiskusikan kebutuhan melalui WhatsApp.',
+    subtitleEn: 'Creative and academic services',
+    descriptionEn: 'Visitors can compare services and starting prices, from web development to AI visuals, then discuss their needs on WhatsApp.',
+    techStack: ['Next.js', 'WhatsApp'],
+    liveLink: 'https://www.vonetisofficial.store/'
+  },
+  'zifora': {
+    title: 'ZIFORA',
+    subtitle: 'Pengelolaan zakat, infak, dan wakaf',
+    badge: 'Teknologi finansial',
+    image: 'assets/projects/zifora.webp',
+    description: 'Pengguna dapat menghitung zakat berdasarkan penghasilan, menjelajahi peta penerima manfaat, dan melihat laporan penghimpunan dana serta aset wakaf.',
+    subtitleEn: 'Managing zakat, infaq, and waqf',
+    descriptionEn: 'Users can calculate zakat on income, explore a map of beneficiaries, and review fundraising and waqf asset reports.',
+    techStack: ['GIS', 'QRIS'],
+    liveLink: 'https://zifora-teammiaw.vercel.app/'
+  },
   'demo-web-1': {
     title: 'HeartGuard AI',
-    subtitle: 'Prediksi Risiko Kardiovaskular Berbasis AI',
-    badge: 'VERCEL LIVE',
+    subtitle: 'Estimasi risiko penyakit jantung',
+    badge: 'DEMO',
     date: '2026',
     image: 'assets/projects/demo_heartguard_real.png',
-    description: 'Sistem aplikasi web diagnostik kesehatan interaktif yang menganalisis indikator klinis untuk mendeteksi risiko kardiovaskular secara instan dengan visualisasi metrik real-time.',
+    description: 'Pengguna memasukkan data kesehatan untuk melihat estimasi model dalam bentuk grafik. Aplikasi ini merupakan demo dan tidak memberikan diagnosis medis.',
+    subtitleEn: 'Heart disease risk estimation',
+    descriptionEn: 'Users enter health data to view the model’s estimates in a chart. This demo does not provide a medical diagnosis.',
     techStack: ['Next.js / React', 'Machine Learning', 'Chart.js', 'Tailwind CSS'],
     liveLink: 'https://heartguard-ai-three.vercel.app/',
-    codeLink: 'https://github.com/dharmamudita'
+
   },
   'demo-web-2': {
     title: 'Portal SPPG',
-    subtitle: 'Sistem Manajemen Makan Bergizi Gratis',
-    badge: 'PORTAL RESMI',
+    subtitle: 'Distribusi makanan dalam program Makan Bergizi Gratis',
+    badge: 'DEMO',
     date: '2026',
     image: 'assets/projects/demo_sppg_real.png',
-    description: 'Platform portal manajemen operasional dan distribusi terpusat untuk program pemenuhan gizi nasional dengan sistem autentikasi dan pelacakan logistik berkala.',
+    description: 'Portal ini menyatukan informasi operasional dan pelacakan distribusi makanan. Pengguna dapat masuk ke sistem dan memantau status pengiriman secara berkala.',
+    subtitleEn: 'Meal distribution for Indonesia’s free nutritious meals program',
+    descriptionEn: 'The portal brings operations and distribution tracking together. Users can sign in and monitor delivery status.',
     techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'REST API'],
     liveLink: 'https://portalspggdemo.vercel.app/',
-    codeLink: 'https://github.com/dharmamudita'
+
   },
   'demo-web-3': {
     title: 'WaqfChain',
-    subtitle: 'Platform Wakaf Digital Transparan Web3',
-    badge: 'VERCEL LIVE',
+    subtitle: 'Wakaf digital dan pelacakan dana',
+    badge: 'DEMO',
     date: '2026',
     image: 'assets/projects/demo_waqfchain.png',
-    description: 'Platform wakaf digital transparan berbasis blockchain dan smart contract dengan kemudahan berwakaf mulai Rp10.000, integrasi Midtrans, dan pelacakan dana publik akuntabel.',
+    description: 'Wakif dapat memilih proyek dan melakukan pembayaran melalui Midtrans. Aplikasi menggunakan smart contract untuk mencatat transaksi agar aliran dana dapat ditelusuri.',
+    subtitleEn: 'Digital waqf and fund tracking',
+    descriptionEn: 'Donors can choose a project and pay through Midtrans. Smart contracts record transactions so users can trace how funds move.',
     techStack: ['Next.js / React', 'TypeScript', 'Tailwind CSS', 'Midtrans API', 'Web3'],
     liveLink: 'https://waqfchain.vercel.app/',
-    codeLink: 'https://github.com/dharmamudita'
+
   },
   'demo-video-1': {
-    title: 'Video Production & Editing Showcase',
-    subtitle: 'Cinematic Cutting, Pacing & Color Grading',
+    title: 'Penyuntingan Video',
+    subtitle: 'Tempo, warna, dan suara',
     badge: 'YOUTUBE',
     date: '2025',
     image: 'assets/projects/demo_video_production.jpg',
-    description: 'Kompilasi showcase pengeditan video komprehensif Dharma Mudita yang memadukan keahlian pemotongan ritme dinamis, pacing sinematik, visual b-roll AI, serta grading warna profesional.',
+    description: 'Saya menyusun urutan adegan, menyesuaikan warna, dan menyeimbangkan volume suara. Cuplikan tambahan yang dibuat dengan AI melengkapi rangkaian gambar utama.',
+    subtitleEn: 'Pacing, color, and sound',
+    descriptionEn: 'I edited sequences, matched colors, and balanced audio levels. AI-generated supporting footage complements the main shots.',
     techStack: ['Adobe Premiere Pro', 'DaVinci Resolve', 'After Effects', 'Sound Leveling'],
     liveLink: 'https://youtu.be/xli3HyE-wRI?si=R0NyXejAD7dz4Z4H',
-    codeLink: 'https://github.com/dharmamudita'
+
   }
 };
 
 function initProjectsAndModal() {
-  const filterBtns = document.querySelectorAll('.project-filter-btn');
+
   const projectCards = document.querySelectorAll('.project-card');
   const modal = document.getElementById('modal-project');
   const modalContent = document.getElementById('modal-detail-content');
   const closeModalBtn = document.getElementById('modal-close-btn');
 
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      cyberAudio.click();
-      const filter = btn.getAttribute('data-filter');
-
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      projectCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category.includes(filter)) {
-          card.style.display = 'block';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'scale(1)';
-          }, 40);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'scale(0.96)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 250);
-        }
-      });
-    });
+  const preview = document.getElementById('image-preview');
+  const previewImage = preview.querySelector('img');
+  preview.querySelector('button').addEventListener('click', () => preview.close());
+  preview.addEventListener('click', e => {
+    if (e.target === preview) preview.close();
   });
+  modalContent.addEventListener('click', e => {
+    const zoom = e.target.closest('.zoom-project');
+    if (!zoom) return;
+    const image = zoom.querySelector('img');
+    previewImage.src = image.src;
+    previewImage.alt = image.alt;
+    preview.showModal();
+    preview.scrollTo(0, 0);
+  });
+
+  const mobile = window.matchMedia('(max-width: 767px)');
+  const mobilePageSize = 4;
+  const pages = document.getElementById('project-pages');
+  const prev = document.getElementById('project-prev');
+  const next = document.getElementById('project-next');
+  const status = pages.querySelector('[role="status"]');
+  let matches = [];
+  let currentPage = 1;
+
+  function showPage(page) {
+    currentPage = page;
+    const size = mobile.matches ? mobilePageSize : projectCards.length;
+    const total = Math.ceil(matches.length / size);
+    const visible = matches.slice((page - 1) * size, page * size);
+    projectCards.forEach(card => { card.hidden = !visible.includes(card); });
+    pages.hidden = total <= 1;
+    prev.disabled = page === 1;
+    next.disabled = page >= total;
+    status.textContent = `${page} / ${total}`;
+  }
+
+  function changePage(target) {
+    showPage(target);
+    matches[(target - 1) * mobilePageSize].querySelector('.project-open').focus({ preventScroll: true });
+    const filters = document.querySelector('.project-filters');
+    if (filters.getBoundingClientRect().top < 85) filters.scrollIntoView({ block: 'start' });
+  }
+
+  prev.addEventListener('click', () => changePage(currentPage - 1));
+  next.addEventListener('click', () => changePage(currentPage + 1));
+  let filterInitialized = false;
+  initFilters('.project-filter-btn', filter => {
+    matches = [...projectCards].filter(card => filter === 'all' || card.dataset.category === filter);
+    showPage(1);
+    if (filterInitialized && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      matches.filter(card => !card.hidden).forEach(card => {
+        card.animate([{ opacity: 0.35, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 220 });
+      });
+    }
+    filterInitialized = true;
+  });
+  mobile.addEventListener('change', () => showPage(1));
 
   // Open Modal
   document.querySelectorAll('[data-open-modal]').forEach(trigger => {
@@ -370,8 +496,15 @@ function initProjectsAndModal() {
       e.preventDefault();
       cyberAudio.click();
       const projId = trigger.getAttribute('data-open-modal');
-      const data = projectsData[projId];
-      if (!data) return;
+      const project = projectsData[projId];
+      if (!project) return;
+      const data = {
+        ...project,
+        title: trigger.textContent.trim(),
+        subtitle: translate(project.subtitle, project.subtitleEn),
+        description: translate(project.description, project.descriptionEn),
+        badge: trigger.closest('.project-card').querySelector('.aspect-video > span')?.textContent || project.badge
+      };
 
       const isVideo = projId.includes('video');
 
@@ -380,9 +513,12 @@ function initProjectsAndModal() {
              <iframe class="w-full h-full" src="https://www.youtube.com/embed/xli3HyE-wRI?autoplay=1" title="Video Showcase Dharma Mudita" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
            </div>`
         : `<div class="relative w-full h-40 sm:h-48 rounded-xl overflow-hidden border-2 border-[#d7fc04] mb-3 bg-slate-900 shadow-lg" style="border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;">
-             <img src="${data.image}" alt="${data.title}" class="w-full h-full object-cover">
-             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
-             <div class="absolute bottom-2.5 left-3 flex items-center gap-2">
+             <button class="zoom-project" type="button" aria-label="${translate('Perbesar gambar', 'Enlarge image')}">
+               <img src="${data.image}" alt="${data.title}" class="w-full h-full object-cover">
+               <i data-lucide="maximize-2"></i>
+             </button>
+             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+             <div class="pointer-events-none absolute bottom-2.5 left-3 flex items-center gap-2">
                <span class="canva-stamp-badge canva-stamp-lime text-[10px]">
                  ${data.badge}
                </span>
@@ -395,14 +531,14 @@ function initProjectsAndModal() {
         <!-- Header: Title & Year Badge -->
         <div class="flex items-start justify-between gap-3 mb-1.5 pt-1">
           <div>
-            <h3 class="text-lg sm:text-xl font-extrabold font-display text-white tracking-tight leading-snug">
+            <h3 id="project-title" class="text-lg sm:text-xl font-extrabold font-display text-white tracking-tight leading-snug">
               ${data.title}
             </h3>
             <p class="text-xs text-[#38bdf8] font-mono mt-0.5">${data.subtitle}</p>
           </div>
-          <span class="text-[11px] font-mono text-[#d7fc04] px-2.5 py-0.5 rounded-full bg-[#d7fc04]/10 border border-[#d7fc04]/40 shrink-0">
+          ${data.date ? `<span class="text-[11px] font-mono text-[#d7fc04] px-2.5 py-0.5 rounded-full bg-[#d7fc04]/10 border border-[#d7fc04]/40 shrink-0">
             ${data.date}
-          </span>
+          </span>` : ''}
         </div>
 
         <!-- Short Description -->
@@ -412,23 +548,20 @@ function initProjectsAndModal() {
 
         <!-- Tech Stack Badges (Canva Sketch Pill Style) -->
         <div class="flex flex-wrap gap-1.5 mb-4">
-          ${data.techStack.map(t => `<span class="canva-tech-tag">${t}</span>`).join('')}
+          ${data.techStack.map(t => `<span class="canva-tech-tag">${t === 'Reservasi' ? translate(t, 'Booking') : t}</span>`).join('')}
         </div>
 
         <!-- Action Links -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-white/10">
           <button type="button" class="btn-discuss-project text-xs font-semibold text-[#d7fc04] hover:underline flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-            <span>Diskusikan Proyek</span>
+            <span>${translate('Diskusikan Proyek', 'Discuss project')}</span>
           </button>
           <div class="flex items-center gap-2">
-            <a href="${data.codeLink}" target="_blank" rel="noopener noreferrer" class="canva-modal-btn-code" title="Lihat Kode di GitHub">
-              <i data-lucide="github" class="w-3.5 h-3.5"></i>
-              <span>GitHub</span>
-            </a>
-            <a href="${data.liveLink}" target="_blank" rel="noopener noreferrer" class="canva-modal-btn-live" title="Buka Link">
+
+            <a href="${data.liveLink}" target="_blank" rel="noopener noreferrer" class="canva-modal-btn-live">
               <i data-lucide="${isVideo ? 'play' : 'external-link'}" class="w-3.5 h-3.5"></i>
-              <span>${isVideo ? 'Tonton di YouTube' : 'Buka Live Demo'}</span>
+              <span>${isVideo ? translate('Tonton di YouTube', 'Watch on YouTube') : translate('Buka Situs', 'Visit site')}</span>
             </a>
           </div>
         </div>
@@ -444,37 +577,39 @@ function initProjectsAndModal() {
           closeModal();
           const targetSection = document.getElementById('contact-form-container');
           if (targetSection) {
-            targetSection.scrollIntoView({ behavior: 'smooth' });
+            targetSection.scrollIntoView({ behavior: 'auto' });
             const msgInput = document.getElementById('form-message');
-            if (msgInput) {
-              msgInput.value = `Halo Dharma, saya tertarik dengan proyek "${data.title}" dan ingin berdiskusi lebih lanjut...`;
+            if (msgInput && !msgInput.value.trim()) {
+              msgInput.value = translate(`Halo Dharma, saya tertarik dengan proyek "${data.title}" dan ingin berdiskusi lebih lanjut...`, `Hi Dharma, I’d like to discuss your project "${data.title}".`);
               msgInput.focus();
             }
           }
         });
       }
 
+      modal.showModal();
+      modal.scrollTop = 0;
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
     });
   });
 
   function closeModal() {
-    cyberAudio.click();
+    modal.close();
+  }
+
+  modal.addEventListener('close', () => {
+    if (modal.open) return;
     modal.classList.remove('open');
     document.body.style.overflow = '';
-    setTimeout(() => {
-      modalContent.innerHTML = '';
-    }, 250);
-  }
+    modalContent.replaceChildren();
+  });
 
   if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-  });
+
 }
 
 // ------------------------------ Toast Notifications ------------------------------
@@ -493,11 +628,12 @@ function showToast(title, message, type = 'success') {
   toast.innerHTML = `
     <i data-lucide="${iconName}" class="w-5 h-5 ${iconColor} shrink-0"></i>
     <div class="text-sm">
-      <div class="font-bold text-white">${title}</div>
-      <div class="text-slate-300 text-xs">${message}</div>
+      <div class="font-bold text-white"></div>
+      <div class="text-slate-300 text-xs"></div>
     </div>
   `;
-
+  toast.querySelector('.font-bold').textContent = title;
+  toast.querySelector('.text-slate-300').textContent = message;
   container.appendChild(toast);
 
   if (window.lucide) {
@@ -534,12 +670,12 @@ function initContactActions() {
       const message = messageInput.value.trim();
 
       if (!name || !email || !message) {
-        showToast('Data Belum Lengkap', 'Mohon lengkapi formulir sebelum mengirim pesan.', 'error');
+        showToast(translate('Data Belum Lengkap', 'Missing details'), translate('Mohon lengkapi formulir sebelum mengirim pesan.', 'Please complete the form before sending.'), 'error');
         return;
       }
 
       // Save button state and set animated loading spinner
-      const originalBtnContent = submitBtn.innerHTML;
+      const originalContent = [...submitBtn.childNodes];
       submitBtn.disabled = true;
       submitBtn.style.opacity = '0.85';
       submitBtn.innerHTML = `
@@ -547,10 +683,10 @@ function initContactActions() {
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
         </svg>
-        <span class="font-extrabold tracking-wide text-slate-950">Mengirim Pesan...</span>
+        <span class="font-extrabold tracking-wide text-slate-950">${translate('Mengirim Pesan...', 'Sending...')}</span>
       `;
 
-      showToast('Mengirim Pesan...', 'Sedang meneruskan pesan ke email Dharma Mudita.', 'info');
+      showToast(translate('Mengirim Pesan...', 'Sending...'), translate('Sedang meneruskan pesan ke email Dharma Mudita.', 'Forwarding your message to Dharma Mudita.'), 'info');
 
       try {
         const formData = new FormData(contactForm);
@@ -569,31 +705,23 @@ function initContactActions() {
         const result = await response.json();
 
         if (result.success) {
-          showToast('Pesan Berhasil Terkirim!', `Terima kasih ${name}, pesan Anda telah masuk ke Gmail Dharma Mudita.`, 'success');
+          showToast(translate('Pesan Berhasil Terkirim!', 'Message sent'), translate(`Terima kasih ${name}, pesan Anda berhasil dikirim.`, `Thank you, ${name}. Your message was sent.`), 'success');
           contactForm.reset();
         } else {
-          showToast('Pengiriman Gagal', result.message || 'Terjadi kendala saat mengirim pesan.', 'error');
+          showToast(translate('Pengiriman Gagal', 'Message not sent'), result.message || translate('Terjadi kendala saat mengirim pesan.', 'An error occurred while sending your message.'), 'error');
         }
       } catch (err) {
         console.error('Web3Forms submit error:', err);
-        showToast('Koneksi Terkendala', 'Membuka aplikasi email sebagai alternatif...', 'info');
-        const subject = encodeURIComponent(`Pesan Portofolio dari ${name}`);
-        const body = encodeURIComponent(`Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`);
+        showToast(translate('Koneksi Terkendala', 'Connection error'), translate('Membuka aplikasi email sebagai alternatif...', 'Opening your email app instead...'), 'info');
+        const subject = encodeURIComponent(translate(`Pesan Portofolio dari ${name}`, `Portfolio message from ${name}`));
+        const body = encodeURIComponent(`${translate('Nama', 'Name')}: ${name}\nEmail: ${email}\n\n${translate('Pesan', 'Message')}:\n${message}`);
         window.location.href = `mailto:dharmamudita404@gmail.com?subject=${subject}&body=${body}`;
       } finally {
         submitBtn.disabled = false;
         submitBtn.style.opacity = '1';
-        submitBtn.innerHTML = originalBtnContent;
+        submitBtn.replaceChildren(...originalContent);
+        submitBtn.querySelector('[data-en]').textContent = translate('Kirim Pesan', 'Send message');
       }
-    });
-  }
-
-  // Hero Micro-Interactions (Heart & Share)
-  const heroLikeBtn = document.getElementById('hero-like-btn');
-  if (heroLikeBtn) {
-    heroLikeBtn.addEventListener('click', () => {
-      cyberAudio.click();
-      showToast('Terima Kasih!', 'Apresiasi Anda sangat berharga bagi Dharma Mudita.');
     });
   }
 
@@ -601,9 +729,10 @@ function initContactActions() {
   if (heroShareBtn) {
     heroShareBtn.addEventListener('click', () => {
       cyberAudio.click();
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        showToast('Link Portofolio Tersalin', 'URL portofolio siap dibagikan!');
-      });
+      navigator.clipboard?.writeText(window.location.href).then(() => {
+        showToast(translate('Tautan disalin', 'Link copied'), translate('Tautan portofolio siap dibagikan.', 'The portfolio link is ready to share.'));
+      }).catch(() => showToast(translate('Gagal menyalin', 'Copy failed'), translate('Salin tautan dari bilah alamat browser.', 'Copy the URL from the address bar.'), 'error'));
+
     });
   }
 
@@ -612,10 +741,11 @@ function initContactActions() {
   if (audioBtn) {
     audioBtn.addEventListener('click', () => {
       const isEnabled = cyberAudio.toggle();
+      audioBtn.setAttribute('aria-pressed', String(isEnabled));
       audioBtn.innerHTML = isEnabled 
         ? '<svg class="w-4 h-4 text-[#d7fc04]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>'
         : '<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>';
-      showToast('Audio Efek', isEnabled ? 'Efek audio interaktif diaktifkan.' : 'Efek audio dinonaktifkan.');
+      showToast(translate('Audio Efek', 'Sound effects'), isEnabled ? translate('Efek audio interaktif diaktifkan.', 'Sound effects enabled.') : translate('Efek audio dinonaktifkan.', 'Sound effects disabled.'));
     });
   }
 
@@ -624,86 +754,112 @@ function initContactActions() {
   printCVBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       cyberAudio.click();
-      showToast('CV PDF Resmi', 'Membuka dan mengunduh berkas CV Dharma Mudita...');
+      showToast(translate('Unduh CV', 'Download CV'), translate('Unduhan CV Dharma Mudita dimulai.', 'Your CV download has started.'));
     });
   });
 }
 
-// ------------------------------ Mobile Navigation Toggle ------------------------------
-function initMobileNavigation() {
-  const hamburgerBtn = document.getElementById('mobile-hamburger-btn');
-  const dropdown = document.getElementById('mobile-dropdown');
-  const navItems = document.querySelectorAll('.mobile-nav-item');
-
-  if (!hamburgerBtn || !dropdown) return;
-
-  hamburgerBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    cyberAudio.click();
-    dropdown.classList.toggle('open');
-    const isOpen = dropdown.classList.contains('open');
-    hamburgerBtn.innerHTML = isOpen 
-      ? '<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>' 
-      : '<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>';
-  });
-
-  navItems.forEach(item => {
-    item.addEventListener('click', () => {
-      dropdown.classList.remove('open');
-      hamburgerBtn.innerHTML = '<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>';
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!dropdown.contains(e.target) && e.target !== hamburgerBtn) {
-      dropdown.classList.remove('open');
-      hamburgerBtn.innerHTML = '<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>';
-    }
-  });
-}
-
-// ------------------------------ Floating Navbar Active Link on Scroll ------------------------------
 function initScrollSpy() {
-  const sections = document.querySelectorAll('section[id]');
-  const desktopLinks = document.querySelectorAll('.nav-link-pill');
-  const mobileLinks = document.querySelectorAll('.mobile-nav-item');
+  const bar = document.querySelector('.pill-navbar');
+  const track = bar.querySelector('.nav-segmented-pill');
+  const links = [...track.querySelectorAll('.nav-link-pill')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let active;
 
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 180;
-      if (window.scrollY >= sectionTop) {
-        current = section.getAttribute('id');
-      }
-    });
+  function align() {
+    track.style.setProperty('--tab-x', active.offsetLeft + 'px');
+    track.style.setProperty('--tab-width', active.offsetWidth + 'px');
+    track.style.setProperty('--tab-height', active.offsetHeight + 'px');
+  }
 
-    desktopLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
+  function update() {
+    const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= 180);
+    const next = links[Math.max(0, index)];
+    bar.classList.toggle('compact', scrollY > 75);
+    if (next === active) return;
+    active = next;
+    links.forEach(link => {
+      link.classList.toggle('active', link === active);
+      if (link === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
+    align();
+  }
 
-    mobileLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
+  links.forEach(link => {
+    link.addEventListener('pointermove', event => {
+      if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
+      const box = link.getBoundingClientRect();
+      link.style.setProperty('--pull-x', ((event.clientX - box.left) / box.width - .5) * 6 + 'px');
+      link.style.setProperty('--pull-y', ((event.clientY - box.top) / box.height - .5) * 5 + 'px');
     });
+    link.addEventListener('pointerleave', () => {
+      link.style.removeProperty('--pull-x');
+      link.style.removeProperty('--pull-y');
+    });
+  });
+  update();
+  requestAnimationFrame(() => track.classList.add('ready'));
+  const resize = new ResizeObserver(() => {
+    update();
+    align();
+  });
+  [track, ...links, ...sections].forEach(element => resize.observe(element));
+  window.addEventListener('scroll', update, { passive: true });
+}
+
+// Animate each element only on its first appearance. Content stays visible without JS.
+function initSectionReveals() {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !window.IntersectionObserver) return;
+  const mobile = matchMedia('(max-width: 767px)');
+  const finish = event => {
+    if (event.animationName !== 'section-enter') return;
+    event.target.classList.remove('reveal-once');
+    event.target.style.removeProperty('--reveal-delay');
+  };
+  document.addEventListener('animationend', finish);
+  document.addEventListener('animationcancel', finish);
+  const observer = new IntersectionObserver(entries => {
+    const order = new Map();
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.getClientRects().length) continue;
+      observer.unobserve(target);
+      if (target.matches(':focus-within') || reduced.matches) continue;
+      const section = target.closest('section');
+      const step = order.get(section) || 0;
+      order.set(section, step + 1);
+      const interval = target.matches('.tool-list li') ? 24 : 70;
+      const delay = Math.min(step * interval, 280);
+      target.style.setProperty('--reveal-delay', (mobile.matches ? delay / 2 : delay) + 'ms');
+      target.classList.add('reveal-once');
+    }
+  }, { rootMargin: '0px 0px -4% 0px' });
+  document.querySelectorAll(
+    '[data-reveal], .profile-intro > *, .project-card, .tool-list li, #journey .pl-6, #contact-form-container'
+  ).forEach(el => observer.observe(el));
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) observer.disconnect();
   });
 }
 
 // ------------------------------ DOM Ready ------------------------------
 document.addEventListener('DOMContentLoaded', () => {
-  initParticleCanvas();
-  initCursorSpotlight();
-  initTypewriter();
-  init3DTilt();
-  initDualPowerMatrix();
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    initParticleCanvas();
+    initCursorSpotlight();
+    init3DTilt();
+  }
+  initLanguage();
+  initPageControls();
+  initSkills();
+
   initProjectsAndModal();
   initContactActions();
-  initMobileNavigation();
+
   initScrollSpy();
+  initSectionReveals();
 
   if (window.lucide) {
     window.lucide.createIcons();
