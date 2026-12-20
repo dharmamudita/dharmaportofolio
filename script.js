@@ -577,7 +577,6 @@ function initProjectsAndModal() {
   });
 
   const mobile = window.matchMedia('(max-width: 767px)');
-  const mobilePageSize = 4;
   const pages = document.getElementById('project-pages');
   const prev = document.getElementById('project-prev');
   const next = document.getElementById('project-next');
@@ -587,7 +586,7 @@ function initProjectsAndModal() {
 
   function showPage(page) {
     currentPage = page;
-    const size = mobile.matches ? mobilePageSize : projectCards.length;
+    const size = mobile.matches ? 4 : 6;
     const total = Math.ceil(matches.length / size);
     const visible = matches.slice((page - 1) * size, page * size);
     projectCards.forEach(card => { card.hidden = !visible.includes(card); });
@@ -595,11 +594,12 @@ function initProjectsAndModal() {
     prev.disabled = page === 1;
     next.disabled = page >= total;
     status.textContent = `${page} / ${total}`;
+    return visible[0];
   }
 
   function changePage(target) {
-    showPage(target);
-    matches[(target - 1) * mobilePageSize].querySelector('.project-open').focus({ preventScroll: true });
+    const firstCard = showPage(target);
+    firstCard.querySelector('.project-open').focus({ preventScroll: true });
     const filters = document.querySelector('.project-filters');
     if (filters.getBoundingClientRect().top < 85) filters.scrollIntoView({ block: 'start' });
   }
