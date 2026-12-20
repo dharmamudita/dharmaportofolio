@@ -1616,13 +1616,15 @@ section[id], #contact-form-container { scroll-margin-top: 5rem; }
 }
 .reel-player {
   display: block;
-  width: min(100%, 340px);
+  width: 100%;
   height: auto;
-  aspect-ratio: 340 / 488;
-  margin: 14px auto 0;
+  aspect-ratio: 4 / 3;
+  max-height: 60dvh;
+  object-fit: contain;
+  margin: 14px auto;
   border: 0;
   border-radius: 12px;
-  background: white;
+  background: #050a16;
 }
 .photo-cover img { object-fit: contain; max-width: 100%; }
 .photo-track {

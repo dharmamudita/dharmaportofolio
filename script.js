@@ -637,13 +637,21 @@ function initProjectsAndModal() {
     title.id = 'project-title';
     title.className = 'font-display font-bold text-lg pr-9 mb-2';
     title.textContent = trigger.textContent;
-    const player = document.createElement('iframe');
+    const player = document.createElement('video');
     player.className = 'reel-player';
-    player.title = title.textContent;
-    player.src = new URL('embed/', trigger.href).href;
-    player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-    modalContent.replaceChildren(title, link, player);
+    player.setAttribute('aria-label', title.textContent);
+    player.controls = true;
+    player.playsInline = true;
+    player.src = trigger.dataset.video;
+    player.addEventListener('error', () => {
+      player.replaceWith(document.createTextNode(translate(
+        'Video tidak dapat diputar. Buka di Instagram melalui tombol di bawah.',
+        'Video unavailable. Use the button below to watch on Instagram.'
+      )));
+    });
+    modalContent.replaceChildren(title, player, link);
     openModal();
+    player.play().catch(() => { /* Native controls allow manual playback. */ });
   }
 
   document.querySelectorAll('[data-open-modal]').forEach(trigger => {
@@ -758,6 +766,12 @@ function initProjectsAndModal() {
 
   modal.addEventListener('close', () => {
     if (modal.open) return;
+    const video = modalContent.querySelector('video');
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
     modal.classList.remove('open');
     document.body.style.overflow = '';
     modalContent.replaceChildren();
