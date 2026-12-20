@@ -607,8 +607,14 @@ function initProjectsAndModal() {
   prev.addEventListener('click', () => changePage(currentPage - 1));
   next.addEventListener('click', () => changePage(currentPage + 1));
   let filterInitialized = false;
+  const featuredPhoto = document.querySelector('[data-open-modal="photo-dharma"]')?.closest('.project-card');
+  const originalNext = featuredPhoto?.nextElementSibling;
+  const firstPhoto = document.querySelector('.project-card[data-category="photo"]');
   initFilters('.project-filter-btn', filter => {
-    matches = [...projectCards].filter(card => filter === 'all' || card.dataset.category === filter);
+    if (featuredPhoto) {
+      featuredPhoto.parentElement.insertBefore(featuredPhoto, filter === 'photo' ? firstPhoto : originalNext);
+    }
+    matches = [...document.querySelectorAll('.project-card')].filter(card => filter === 'all' || card.dataset.category === filter);
     showPage(1);
     if (filterInitialized && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       matches.filter(card => !card.hidden).forEach(card => {
