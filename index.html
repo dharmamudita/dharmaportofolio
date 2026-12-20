@@ -85,7 +85,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=45">
+  <link rel="stylesheet" href="style.css?v=48">
 </head>
 <body class="text-slate-100 bg-[#050a16] selection:bg-[#d7fc04] selection:text-slate-950 overflow-x-hidden">
 
@@ -279,18 +279,19 @@
         <div class="space-y-2">
           <span class="canva-sketch-pill" data-en="Portfolio">Portofolio</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold font-display text-white" data-en="Selected projects">Proyek Pilihan</h2>
-          <p class="text-slate-400 text-xs sm:text-sm" data-en="Select a project to explore its features, tools, and live site.">Pilih proyek untuk melihat detail, teknologi yang digunakan, dan tautan demo.</p>
+          <p class="text-slate-400 text-xs sm:text-sm" data-en="Select a project to explore a website, watch a video or browse photos.">Pilih proyek untuk menjelajahi situs, menonton video, atau melihat galeri foto.</p>
         </div>
 
-        <!-- Filter Buttons (All, Web Demos, Video Demo) -->
+        <!-- Project filters -->
         <div class="project-filters flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-900/90 border border-white/15" role="group" aria-label="Filter proyek">
-          <button class="project-filter-btn active px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold" data-filter="all" data-en="All (8)">Semua (8)</button>
+          <button class="project-filter-btn active px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold" data-filter="all" data-en="All">Semua</button>
           <button class="project-filter-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-medium text-slate-300" data-filter="web">
-            Web (7)
+            Web
           </button>
           <button class="project-filter-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-medium text-slate-300" data-filter="video">
-            Video (1)
+            Video
           </button>
+          <button class="project-filter-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs font-medium text-slate-300" data-filter="photo" data-en="Photos">Foto</button>
         </div>
       </div>
 
@@ -557,6 +558,53 @@
           </div>
         </div>
 
+        <article class="project-card glass-panel rounded-2xl overflow-hidden group hover:border-[#d7fc04]/60" data-category="video">
+          <div class="reel-cover aspect-video relative overflow-hidden" style="--cover:url('assets/projects/carmen-01.jpg')">
+            <img src="assets/projects/carmen-01.jpg" width="360" height="640" alt="" loading="lazy" decoding="async">
+            <span class="absolute top-3 left-3 px-2 py-1 rounded bg-slate-950 text-[#d7fc04] font-mono text-xs">VOL. 01</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-2">
+            <h3 class="text-lg font-bold font-display text-white group-hover:text-[#d7fc04]">
+              <a href="https://www.instagram.com/reel/DhLNMpyiDRp/" class="project-open" data-open-modal="reel-1" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Carmen · Fearless</a>
+            </h3>
+            <p class="text-slate-300 text-xs leading-relaxed" data-en="Kinetic type follows the beat alongside a collage of flowers and butterflies.">Tipografi bergerak mengikuti irama lagu, dengan kolase bunga dan kupu-kupu.</p>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10 text-xs text-[#d7fc04]">
+              <i data-lucide="film" class="w-4 h-4"></i> Instagram Reels
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card glass-panel rounded-2xl overflow-hidden group hover:border-[#d7fc04]/60" data-category="video">
+          <div class="reel-cover aspect-video relative overflow-hidden" style="--cover:url('assets/projects/carmen-02.jpg')">
+            <img src="assets/projects/carmen-02.jpg" width="360" height="640" alt="" loading="lazy" decoding="async">
+            <span class="absolute top-3 left-3 px-2 py-1 rounded bg-slate-950 text-[#d7fc04] font-mono text-xs">VOL. 02</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-2">
+            <h3 class="text-lg font-bold font-display text-white group-hover:text-[#d7fc04]">
+              <a href="https://www.instagram.com/reel/DhLVU34in8l/" class="project-open" data-open-modal="reel-2" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Carmen · You Belong With Me</a>
+            </h3>
+            <p class="text-slate-300 text-xs leading-relaxed" data-en="The Pink Arcade edition combines bold type, pixel hearts and an audio waveform.">Edisi Pink Arcade memadukan tipografi tebal, hati piksel, dan gelombang audio.</p>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10 text-xs text-[#d7fc04]">
+              <i data-lucide="film" class="w-4 h-4"></i> Instagram Reels
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card glass-panel rounded-2xl overflow-hidden group hover:border-[#d7fc04]/60" data-category="video">
+          <div class="reel-cover aspect-video relative overflow-hidden" style="--cover:url('assets/projects/carmen-03.jpg')">
+            <img src="assets/projects/carmen-03.jpg" width="360" height="640" alt="" loading="lazy" decoding="async">
+            <span class="absolute top-3 left-3 px-2 py-1 rounded bg-slate-950 text-[#d7fc04] font-mono text-xs">VOL. 03</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-2">
+            <h3 class="text-lg font-bold font-display text-white group-hover:text-[#d7fc04]">
+              <a href="https://www.instagram.com/reel/DhLoPnqiIt3/" class="project-open" data-open-modal="reel-3" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Carmen · Cruel Summer</a>
+            </h3>
+            <p class="text-slate-300 text-xs leading-relaxed" data-en="The Pink Surf Club edition takes Carmen to the beach with waves and bright colors.">Edisi Pink Surf Club membawa Carmen ke pantai dengan motif ombak dan warna cerah.</p>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10 text-xs text-[#d7fc04]">
+              <i data-lucide="film" class="w-4 h-4"></i> Instagram Reels
+            </div>
+          </div>
+        </article>
       </div>
 
       <nav id="project-pages" aria-label="Halaman proyek" hidden>
@@ -930,6 +978,6 @@
   </dialog>
 
   <!-- Main Script -->
-  <script src="script.js?v=39"></script>
+  <script src="script.js?v=42"></script>
 </body>
 </html>

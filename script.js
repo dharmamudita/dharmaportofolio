@@ -424,6 +424,120 @@ const projectsData = {
   }
 };
 
+const photoProjects = [
+  ['bloom', 5, 'Palembang in Bloom', 'Lima potret perjalanan dengan kolase bunga dan gradasi merah muda.', 'A travel diary in five frames with floral collages and pink gradients.'],
+  ['carmen', 4, 'Carmen · Fearless', 'Tiga panel tipografi yang menyatu menjadi satu poster, diikuti sampul video.', 'Three connected poster panels followed by the video cover.'],
+  ['love', 1, 'Novi · Love Story', 'Sampul bergaya surat cinta dengan amplop merah dan potongan foto.', 'A love letter cover with a red envelope and photo cutouts.'],
+  ['sore', 5, 'Sore di Palembang', 'Dari taman hingga senja, teks mengikuti garis arsitektur dan bentuk foto.', 'From gardens to dusk, type follows architectural lines and photo shapes.'],
+  ['arcade', 1, 'Carmen · Pink Arcade', 'Sampul You Belong With Me dengan hati piksel dan pola kotak retro.', 'Pixel hearts and a retro grid frame the You Belong With Me cover.'],
+  ['december', 5, 'Palembang in December', 'Catatan visual dari Monpera hingga suasana kota selepas gelap.', 'A visual journal from Monpera to the city after dark.'],
+  ['novi', 1, 'Novi · Love Story in Pink', 'Potret dalam bingkai lingkaran dengan bunga dan huruf bergaya retro.', 'A circular portrait framed by flowers and retro lettering.'],
+  ['surf', 1, 'Carmen · Pink Surf Club', 'Ombak, irisan jeruk, dan huruf tebal untuk sampul Cruel Summer.', 'Waves, citrus slices and bold type for the Cruel Summer cover.'],
+  ['portraits', 5, 'Palembang · City Portraits', 'Kolase potret dan arsitektur dengan tata letak editorial.', 'Portraits and architecture in an editorial collage.'],
+  ['dharma', 3, 'Dharma Mudita', 'Tiga poster profil yang menyambungkan dunia pemrograman dan desain.', 'Three profile posters connecting software development and design.'],
+  ['city', 5, 'Palembang · Around the City', 'Cerita perjalanan dan kompetisi bisnis dalam lima halaman foto.', 'Five photo spreads documenting a trip and a business competition.'],
+].map(([id, count, title, description, english]) => ({ id, count, title, description, english }));
+
+function renderPhotoProjects() {
+  const grid = document.getElementById('project-grid');
+  for (const photo of photoProjects) {
+    const series = photo.count > 1;
+    const cover = `assets/projects/photos/${photo.id}-${series ? 'preview' : '1'}.jpg`;
+    grid.insertAdjacentHTML('beforeend', `
+      <article class="project-card glass-panel rounded-2xl overflow-hidden group hover:border-[#d7fc04]/60" data-category="photo">
+        <div class="reel-cover photo-cover aspect-video relative overflow-hidden" style="--cover:url('${cover}')">
+          <img src="${cover}" alt="" loading="lazy" decoding="async">
+          <span class="absolute top-3 left-3 px-2 py-1 rounded bg-slate-950 text-[#d7fc04] font-mono text-xs"
+            data-en="${series ? photo.count + ' slides' : 'Cover'}">${series ? photo.count + ' slide' : 'Sampul'}</span>
+        </div>
+        <div class="p-5 sm:p-6 space-y-2">
+          <h3 class="text-lg font-bold font-display text-white group-hover:text-[#d7fc04]">
+            <button class="project-open" type="button" data-open-modal="photo-${photo.id}" aria-haspopup="dialog">${photo.title}</button>
+          </h3>
+          <p class="text-slate-300 text-xs leading-relaxed" data-en="${photo.english}">${photo.description}</p>
+          <div class="flex items-center gap-2 pt-2 border-t border-white/10 text-xs text-[#d7fc04]">
+            <i data-lucide="${series ? 'images' : 'image'}" class="w-4 h-4"></i>
+            <span data-en="${series ? 'View series' : 'View cover'}">${series ? 'Lihat seri' : 'Lihat sampul'}</span>
+          </div>
+        </div>
+      </article>`);
+  }
+  document.querySelectorAll('.project-filter-btn').forEach(button => {
+    const type = button.dataset.filter;
+    const count = grid.querySelectorAll(type === 'all' ? '.project-card' : `[data-category="${type}"]`).length;
+    button.textContent = button.textContent.trim() + ' (' + count + ')';
+    if (button.dataset.en) button.dataset.en += ' (' + count + ')';
+  });
+}
+
+function showPhotoProject(photo, modal, content) {
+  const { count, title, id } = photo;
+  content.innerHTML = `
+    <h3 id="project-title" class="font-display font-bold text-lg pr-9">${title}</h3>
+    <p class="text-slate-300 text-sm mt-1 mb-3">${translate(photo.description, photo.english)}</p>
+    <div class="photo-track">
+      ${Array.from({length: count}, (_, i) => `<img draggable="false" src="assets/projects/photos/${id}-${i+1}.jpg" alt="${title} · ${i+1} / ${count}">`).join('')}
+    </div>
+    <button type="button" class="photo-expand" aria-haspopup="dialog">${translate('Perbesar foto', 'Enlarge photo')} ↗</button>`;
+  const track = content.querySelector('.photo-track');
+  const expand = content.querySelector('.photo-expand');
+  track.addEventListener('click', e => {
+    if (e.target.matches('img')) expand.click();
+  });
+  if (count === 1) return;
+
+  content.insertAdjacentHTML('beforeend', `
+    <div class="photo-controls">
+      <button type="button" aria-label="${translate('Foto sebelumnya','Previous photo')}">‹</button>
+      <span></span>
+      <button type="button" aria-label="${translate('Foto berikutnya','Next photo')}">›</button>
+      <button type="button"></button>
+    </div>`);
+  const controls = content.querySelector('.photo-controls');
+  const [prev, next, toggle] = controls.querySelectorAll('button');
+  const counter = controls.querySelector('span');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0;
+  let timer;
+  function move(step) {
+    index = (index + step + count) % count;
+    track.scrollTo({left: index * track.clientWidth, behavior: reduced ? 'instant' : 'smooth'});
+  }
+  function autoplay(on) {
+    clearInterval(timer);
+    timer = on ? setInterval(() => {
+      if (!document.hidden && modal.open) move(1);
+    }, 5000) : null;
+    toggle.textContent = on ? translate('Jeda', 'Pause') : translate('Putar', 'Play');
+  }
+  function manual(step) {
+    autoplay(false);
+    move(step);
+  }
+  function keyboard(event) {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      manual(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  }
+  counter.textContent = '1 / ' + count;
+  track.addEventListener('scroll', () => {
+    index = Math.round(track.scrollLeft / track.clientWidth);
+    counter.textContent = (index + 1) + ' / ' + count;
+  });
+  track.addEventListener('pointerdown', () => autoplay(false));
+  expand.addEventListener('click', () => autoplay(false));
+  prev.onclick = () => manual(-1);
+  next.onclick = () => manual(1);
+  toggle.onclick = () => autoplay(!timer);
+  modal.addEventListener('keydown', keyboard);
+  modal.addEventListener('close', () => {
+    clearInterval(timer);
+    modal.removeEventListener('keydown', keyboard);
+  }, {once: true});
+  autoplay(!reduced);
+}
+
 function initProjectsAndModal() {
 
   const projectCards = document.querySelectorAll('.project-card');
@@ -434,13 +548,25 @@ function initProjectsAndModal() {
   const preview = document.getElementById('image-preview');
   const previewImage = preview.querySelector('img');
   preview.querySelector('button').addEventListener('click', () => preview.close());
+  previewImage.addEventListener('click', e => {
+    const bounds = previewImage.getBoundingClientRect();
+    const x = (e.clientX - bounds.left) / bounds.width;
+    const y = (e.clientY - bounds.top) / bounds.height;
+    preview.classList.toggle('magnified');
+    preview.scrollTo(x * preview.scrollWidth - preview.clientWidth / 2,
+                     y * preview.scrollHeight - preview.clientHeight / 2);
+  });
   preview.addEventListener('click', e => {
     if (e.target === preview) preview.close();
   });
   modalContent.addEventListener('click', e => {
-    const zoom = e.target.closest('.zoom-project');
+    const zoom = e.target.closest('.zoom-project, .photo-expand');
     if (!zoom) return;
-    const image = zoom.querySelector('img');
+    const track = modalContent.querySelector('.photo-track');
+    const image = track
+      ? track.children[Math.round(track.scrollLeft / track.clientWidth)]
+      : zoom.querySelector('img');
+    preview.classList.remove('magnified');
     previewImage.src = image.src;
     previewImage.alt = image.alt;
     preview.showModal();
@@ -490,12 +616,44 @@ function initProjectsAndModal() {
   });
   mobile.addEventListener('change', () => showPage(1));
 
-  // Open Modal
+  function openModal() {
+    modal.showModal();
+    modal.querySelector('.modal-content-box').scrollTop = 0;
+    modal.scrollTop = 0;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openReel(trigger) {
+    const link = trigger.cloneNode(false);
+    link.removeAttribute('data-open-modal');
+    link.removeAttribute('aria-haspopup');
+    link.className = 'canva-modal-btn-live';
+    link.textContent = translate('Tonton di Instagram', 'Watch on Instagram');
+    const title = document.createElement('h3');
+    title.id = 'project-title';
+    title.className = 'font-display font-bold text-lg pr-9 mb-2';
+    title.textContent = trigger.textContent;
+    const player = document.createElement('iframe');
+    player.className = 'reel-player';
+    player.title = title.textContent;
+    player.src = new URL('embed/', trigger.href).href;
+    player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    modalContent.replaceChildren(title, link, player);
+    openModal();
+  }
+
   document.querySelectorAll('[data-open-modal]').forEach(trigger => {
     trigger.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       cyberAudio.click();
       const projId = trigger.getAttribute('data-open-modal');
+      if (projId.startsWith('photo-')) {
+        showPhotoProject(photoProjects.find(photo => 'photo-' + photo.id === projId), modal, modalContent);
+        return openModal();
+      }
+      if (projId.startsWith('reel-')) return openReel(trigger);
       const project = projectsData[projId];
       if (!project) return;
       const data = {
@@ -587,10 +745,7 @@ function initProjectsAndModal() {
         });
       }
 
-      modal.showModal();
-      modal.scrollTop = 0;
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      openModal();
     });
   });
 
@@ -851,6 +1006,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCursorSpotlight();
     init3DTilt();
   }
+  renderPhotoProjects();
   initLanguage();
   initPageControls();
   initSkills();
