@@ -491,10 +491,10 @@ function showPhotoProject(photo, modal, content) {
       <button type="button" aria-label="${translate('Foto sebelumnya','Previous photo')}">‹</button>
       <span></span>
       <button type="button" aria-label="${translate('Foto berikutnya','Next photo')}">›</button>
-      <button type="button"></button>
     </div>`);
   const controls = content.querySelector('.photo-controls');
-  const [prev, next, toggle] = controls.querySelectorAll('button');
+  const [prev, next] = controls.querySelectorAll('button');
+  const preview = document.getElementById('image-preview');
   const counter = controls.querySelector('span');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let index = 0;
@@ -503,16 +503,15 @@ function showPhotoProject(photo, modal, content) {
     index = (index + step + count) % count;
     track.scrollTo({left: index * track.clientWidth, behavior: reduced ? 'instant' : 'smooth'});
   }
-  function autoplay(on) {
-    clearInterval(timer);
-    timer = on ? setInterval(() => {
-      if (!document.hidden && modal.open) move(1);
-    }, 5000) : null;
-    toggle.textContent = on ? translate('Jeda', 'Pause') : translate('Putar', 'Play');
+  function scheduleSlide() {
+    clearTimeout(timer);
+    if (document.hidden || preview.open || !modal.open || reduced) return;
+    timer = setTimeout(() => move(1), 5000);
   }
   function manual(step) {
-    autoplay(false);
+    clearTimeout(timer);
     move(step);
+    scheduleSlide();
   }
   function keyboard(event) {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -524,18 +523,22 @@ function showPhotoProject(photo, modal, content) {
   track.addEventListener('scroll', () => {
     index = Math.round(track.scrollLeft / track.clientWidth);
     counter.textContent = (index + 1) + ' / ' + count;
+    scheduleSlide();
   });
-  track.addEventListener('pointerdown', () => autoplay(false));
-  expand.addEventListener('click', () => autoplay(false));
+  expand.addEventListener('click', () => clearTimeout(timer));
+  preview.addEventListener('close', scheduleSlide);
+  document.addEventListener('visibilitychange', scheduleSlide);
   prev.onclick = () => manual(-1);
   next.onclick = () => manual(1);
-  toggle.onclick = () => autoplay(!timer);
   modal.addEventListener('keydown', keyboard);
   modal.addEventListener('close', () => {
-    clearInterval(timer);
+    clearTimeout(timer);
+    document.removeEventListener('visibilitychange', scheduleSlide);
+    preview.removeEventListener('close', scheduleSlide);
     modal.removeEventListener('keydown', keyboard);
   }, {once: true});
-  autoplay(!reduced);
+  // The caller opens the dialog after building the gallery.
+  queueMicrotask(scheduleSlide);
 }
 
 function initProjectsAndModal() {

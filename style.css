@@ -1658,11 +1658,6 @@ section[id], #contact-form-container { scroll-margin-top: 5rem; }
   border-radius: 10px;
   font: 24px/1 Arial, sans-serif;
 }
-.photo-controls button:last-child {
-  color: var(--color-neon-lime);
-  font: inherit;
-  min-width: 74px;
-}
 .photo-controls button:hover { background: #ffffff15; }
 .project-filters { flex-shrink: 0; }
 @media (min-width: 768px) and (max-width: 1023px) {
