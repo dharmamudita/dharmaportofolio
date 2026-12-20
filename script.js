@@ -180,7 +180,7 @@ function init3DTilt() {
   });
 }
 
-function initFilters(selector, apply) {
+function initFilters(selector, apply, initialFilter = 'all') {
   const buttons = document.querySelectorAll(selector);
   function select(button) {
     buttons.forEach(item => {
@@ -193,7 +193,7 @@ function initFilters(selector, apply) {
     cyberAudio.click();
     select(button);
   }));
-  select(buttons[0]);
+  select([...buttons].find(button => button.dataset.filter === initialFilter) || buttons[0]);
 }
 
 function initSkills() {
@@ -616,7 +616,7 @@ function initProjectsAndModal() {
       });
     }
     filterInitialized = true;
-  });
+  }, new URLSearchParams(location.search).get('project'));
   mobile.addEventListener('change', () => showPage(1));
 
   function openModal() {
