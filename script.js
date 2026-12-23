@@ -425,6 +425,27 @@ const projectsData = {
 };
 
 const photoProjects = [
+  ['fragmented', 1, 'Fragmented Self', 'Potret cermin dalam grid asimetris dengan tekstur cetak dan potongan JavaScript.', 'A mirror portrait framed by an asymmetric grid, print textures and JavaScript snippets.'],
+  ['river', 3, 'End of an Era', 'Tiga momen bersama teman, dari jembatan hingga tepi sungai, dalam bingkai tipografi piksel.', 'Three moments with friends, from the bridge to the riverbank, framed by pixel lettering.'],
+  ['era', 1, 'An Era Gone By', 'Potret angkatan Informatika dengan kolase foto dan judul bergaya 8-bit.', 'An Informatics class portrait with photo strips and an 8-bit title.'],
+  ['bieem', 1, 'This Place Again?', 'Potret di depan Warung Bi Eem dengan fasad monokrom dan huruf tebal.', 'A portrait outside Warung Bi Eem with a monochrome storefront and bold lettering.'],
+  ['familiar', 1, 'A Familiar Place', 'Sebuah rumah di Bandung dibingkai pepohonan dan tipografi bertingkat.', 'Trees and staggered lettering frame a house in Bandung.'],
+  ['itb', 1, 'Institut Teknologi Bandung', 'Potret di depan gerbang ITB dengan latar hitam putih dan judul melengkung.', 'A portrait at the ITB gates with a black-and-white backdrop and curved type.'],
+  ['selected', 5, 'Selected Moments', 'Lima halaman album foto dengan bingkai transparan dan aksen tulisan tangan.', 'A five-page photo album with translucent frames and handwritten accents.'],
+  ['ibu', 1, 'Selamat Hari Ibu', 'Potret keluarga dengan kolase bunga dan huruf berlapis.', 'A family portrait with a floral collage and layered lettering.'],
+  ['nights', 3, 'Nights Like These', 'Foto malam METHAMORZ dalam tiga panel dengan judul merah bergelombang.', 'Nighttime snapshots of METHAMORZ across three panels with a flowing red headline.'],
+  ['funday', 3, 'Funday ’24', 'Dokumentasi Funday dalam panorama merah dan emas dengan lambang angkatan.', 'A red and gold Funday panorama featuring the class emblem.'],
+  ['dyah', 3, 'Terima Kasih, Miss Dyah', 'Tiga panel penghargaan untuk Miss Dyah dengan potret bersama mahasiswa.', 'A three-panel tribute to Miss Dyah featuring portraits with her students.'],
+  ['march', 3, 'We March as One', 'Pita merah diagonal menyatukan tiga foto kegiatan METHAMORZ.', 'A diagonal red banner connects three panels of METHAMORZ event photos.'],
+  ['kaderisasi', 3, 'Final Kaderisasi METHAMORZ', 'Foto angkatan 2023 dan rangkaian dokumentasi acara dalam tiga panel.', 'A three-panel spread combining the class of 2023 portrait and event photos.'],
+  ['more', 3, 'One More Photo', 'Kolase foto instan di atas panorama kelompok bernuansa marun.', 'Instant photo prints layered over a maroon group panorama.'],
+  ['bergerak', 3, 'Bergerak Menuju Perubahan', 'Tiga potret kelompok dalam rangkaian poster oranye dan merah.', 'Group photography across three orange and red poster panels.'],
+  ['bersama', 1, 'METHAMORZ · Bersama', 'Sampul video dengan dua foto cetak bertumpuk.', 'A video cover featuring two overlapping photo prints.'],
+  ['identity', 2, 'METHAMORZ · Informatika 2023', 'Monogram angkatan dan penerapannya pada poster Informatika 2023.', 'The class monogram and its use on an Informatics 2023 poster.'],
+  ['always', 2, 'Always With You', 'Sepasang wallpaper desktop dalam palet biru dan merah muda.', 'A pair of desktop wallpapers in blue and pink.'],
+  ['catalog', 2, 'VONETIS · Katalog Digital', 'Katalog dan poster layanan digital dengan susunan harga per paket.', 'A digital catalog and a service poster with pricing by plan.'],
+  ['algorithm', 1, 'Brute Force vs. Backtracking', 'Infografik yang membandingkan cara kerja dua algoritma pencarian.', 'An infographic comparing two approaches to search problems.'],
+  ['cure', 1, 'Pink FM · The Cure', 'Sampul edit tipografi The Cure dengan potret lingkaran dan palet merah muda.', 'A pink typography cover for The Cure with a circular portrait.'],
   ['bloom', 5, 'Palembang in Bloom', 'Lima potret perjalanan dengan kolase bunga dan gradasi merah muda.', 'A travel diary in five frames with floral collages and pink gradients.'],
   ['carmen', 4, 'Carmen · Fearless', 'Tiga panel tipografi yang menyatu menjadi satu poster, diikuti sampul video.', 'Three connected poster panels followed by the video cover.'],
   ['love', 1, 'Novi · Love Story', 'Sampul bergaya surat cinta dengan amplop merah dan potongan foto.', 'A love letter cover with a red envelope and photo cutouts.'],
@@ -448,7 +469,7 @@ function renderPhotoProjects() {
         <div class="reel-cover photo-cover aspect-video relative overflow-hidden" style="--cover:url('${cover}')">
           <img src="${cover}" alt="" loading="lazy" decoding="async">
           <span class="absolute top-3 left-3 px-2 py-1 rounded bg-slate-950 text-[#d7fc04] font-mono text-xs"
-            data-en="${series ? photo.count + ' slides' : 'Cover'}">${series ? photo.count + ' slide' : 'Sampul'}</span>
+            data-en="${series ? photo.count + ' slides' : 'Photo'}">${series ? photo.count + ' slide' : 'Foto'}</span>
         </div>
         <div class="p-5 sm:p-6 space-y-2">
           <h3 class="text-lg font-bold font-display text-white group-hover:text-[#d7fc04]">
@@ -457,7 +478,7 @@ function renderPhotoProjects() {
           <p class="text-slate-300 text-xs leading-relaxed" data-en="${photo.english}">${photo.description}</p>
           <div class="flex items-center gap-2 pt-2 border-t border-white/10 text-xs text-[#d7fc04]">
             <i data-lucide="${series ? 'images' : 'image'}" class="w-4 h-4"></i>
-            <span data-en="${series ? 'View series' : 'View cover'}">${series ? 'Lihat seri' : 'Lihat sampul'}</span>
+            <span data-en="${series ? 'View series' : 'View photo'}">${series ? 'Lihat seri' : 'Lihat foto'}</span>
           </div>
         </div>
       </article>`);
@@ -607,15 +628,37 @@ function initProjectsAndModal() {
   prev.addEventListener('click', () => changePage(currentPage - 1));
   next.addEventListener('click', () => changePage(currentPage + 1));
   let filterInitialized = false;
-  const featuredPhoto = document.querySelector('[data-open-modal="photo-dharma"]')?.closest('.project-card');
-  const originalNext = featuredPhoto?.nextElementSibling;
-  const firstPhoto = document.querySelector('.project-card[data-category="photo"]');
-  initFilters('.project-filter-btn', filter => {
-    if (featuredPhoto) {
-      featuredPhoto.parentElement.insertBefore(featuredPhoto, filter === 'photo' ? firstPhoto : originalNext);
+  const grid = document.getElementById('project-grid');
+  const cards = Array.from(projectCards);
+  const byCategory = type => cards.filter(card => card.dataset.category === type);
+  const featuredPhoto = grid.querySelector('[data-open-modal="photo-dharma"]')?.closest('.project-card');
+  let activeFilter;
+
+  function arrangeProjects(filter) {
+    activeFilter = filter;
+    if (filter === 'all') {
+      const perMedia = mobile.matches ? 1 : 2;
+      const featured = [
+        ...byCategory('web').slice(0, 2),
+        ...byCategory('video').slice(0, perMedia),
+        ...byCategory('photo').slice(0, perMedia)
+      ];
+      matches = [...featured, ...cards.filter(card => !featured.includes(card))];
+    } else {
+      matches = byCategory(filter);
+      if (filter === 'photo' && featuredPhoto) {
+        matches = [featuredPhoto, ...matches.filter(card => card !== featuredPhoto)];
+      }
     }
-    matches = [...document.querySelectorAll('.project-card')].filter(card => filter === 'all' || card.dataset.category === filter);
+    // Keep the visual order and keyboard navigation in sync.
+    matches.forEach((card, i) => {
+      if (grid.children[i] !== card) grid.insertBefore(card, grid.children[i]);
+    });
     showPage(1);
+  }
+
+  initFilters('.project-filter-btn', filter => {
+    arrangeProjects(filter);
     if (filterInitialized && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       matches.filter(card => !card.hidden).forEach(card => {
         card.animate([{ opacity: 0.35, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 220 });
@@ -623,7 +666,7 @@ function initProjectsAndModal() {
     }
     filterInitialized = true;
   }, new URLSearchParams(location.search).get('project'));
-  mobile.addEventListener('change', () => showPage(1));
+  mobile.addEventListener('change', () => arrangeProjects(activeFilter));
 
   function openModal() {
     modal.showModal();
