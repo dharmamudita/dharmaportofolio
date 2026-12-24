@@ -69,17 +69,6 @@ export default function ProjectGallery({ heading, children }) {
       if (controls.current.getBoundingClientRect().top < 85) controls.current.scrollIntoView({ block: 'start' });
       focusPage.current = false;
     }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const animations = Array.from(visible, (card, i) =>
-      card.animate(
-        [
-          { opacity: 0.45, translate: '0 8px' },
-          { opacity: 1, translate: '0 0' },
-        ],
-        { duration: 240, delay: Math.floor(i / 2) * 35, easing: 'ease-out', fill: 'backwards' },
-      ),
-    );
-    return () => animations.forEach((animation) => animation.cancel());
   }, [filter, page, mobile]);
 
   function select(id) {
@@ -101,7 +90,7 @@ export default function ProjectGallery({ heading, children }) {
   const ordered = [...matches, ...cards.filter((card) => !matches.includes(card))];
   return (
     <>
-      <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6 md:mb-12">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6 md:mb-12">
         {heading}
         <div
           ref={controls}

@@ -195,52 +195,10 @@ export function initMotion(listen, cleanup) {
     listen(window, 'scroll', update, { passive: true });
   }
 
-  // Animate each element only on its first appearance. Content stays visible without JS.
-  function initSectionReveals() {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduced.matches || !window.IntersectionObserver) return;
-    const mobile = matchMedia('(max-width: 767px)');
-    const finish = (event) => {
-      if (event.animationName !== 'section-enter') return;
-      event.target.classList.remove('reveal-once');
-      event.target.style.removeProperty('--reveal-delay');
-    };
-    listen(document, 'animationend', finish);
-    listen(document, 'animationcancel', finish);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const order = new Map();
-        for (const { target, isIntersecting } of entries) {
-          if (!isIntersecting || !target.getClientRects().length) continue;
-          observer.unobserve(target);
-          if (target.matches(':focus-within') || reduced.matches) continue;
-          const section = target.closest('section');
-          const step = order.get(section) || 0;
-          order.set(section, step + 1);
-          const interval = target.matches('.tool-list li') ? 24 : 70;
-          const delay = Math.min(step * interval, 280);
-          target.style.setProperty('--reveal-delay', (mobile.matches ? delay / 2 : delay) + 'ms');
-          target.classList.add('reveal-once');
-        }
-      },
-      { rootMargin: '0px 0px -4% 0px' },
-    );
-    document
-      .querySelectorAll(
-        '[data-reveal], .profile-intro > *, .tool-list li, #journey .pl-6, #contact-form-container',
-      )
-      .forEach((el) => observer.observe(el));
-    cleanup.push(() => observer.disconnect());
-    listen(reduced, 'change', () => {
-      if (reduced.matches) observer.disconnect();
-    });
-  }
-
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     initParticleCanvas();
     initCursorSpotlight();
     init3DTilt();
   }
   initScrollSpy();
-  initSectionReveals();
 }

@@ -1,5 +1,5 @@
-import Link from 'next/link';
-export default function Footer() {
+import RouteLink from './RouteLink';
+export default function Footer({ path }) {
   return (
     <>
       <footer className="py-10 border-t border-white/10 bg-[#030712] text-xs text-slate-400">
@@ -98,21 +98,21 @@ export default function Footer() {
             </div>
           </div>
           <nav className="footer-links" aria-label="Navigasi bawah">
-            <Link href="/" data-section="about" data-en="Profile">
+            <RouteLink from={path} href="/" data-section="about" data-en="Profile">
               Profil
-            </Link>
-            <Link href="/proyek" data-section="demos" data-en="Projects">
+            </RouteLink>
+            <RouteLink from={path} href="/proyek" data-section="demos" data-en="Projects">
               Proyek
-            </Link>
-            <Link href="/keahlian" data-section="skills" data-en="Skills">
+            </RouteLink>
+            <RouteLink from={path} href="/keahlian" data-section="skills" data-en="Skills">
               Keahlian
-            </Link>
-            <Link href="/pengalaman" data-section="journey" data-en="Experience">
+            </RouteLink>
+            <RouteLink from={path} href="/pengalaman" data-section="journey" data-en="Experience">
               Pengalaman
-            </Link>
-            <Link href="/kontak" data-section="contact" data-en="Contact">
+            </RouteLink>
+            <RouteLink from={path} href="/kontak" data-section="contact" data-en="Contact">
               Kontak
-            </Link>
+            </RouteLink>
           </nav>
           <div className="pt-4 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
             <div>

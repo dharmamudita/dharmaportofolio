@@ -7,7 +7,7 @@ export default function Contact() {
         <div className="canva-dot-grid top-6 left-8 w-36 h-28 opacity-20 hidden sm:block"></div>
         <div className="canva-dot-grid bottom-6 right-8 w-36 h-28 opacity-20 hidden sm:block"></div>
         <div className="max-w-xl mx-auto px-4 sm:px-6 relative z-10">
-          <div data-reveal className="text-center mb-8 space-y-2">
+          <div className="text-center mb-8 space-y-2">
             <span className="cv-sticker text-xs uppercase" data-en="Contact">
               KONTAK
             </span>

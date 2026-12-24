@@ -5,7 +5,7 @@ export default function Experience() {
     <>
       <section id="journey" className="py-24 relative">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-reveal className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-2">
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-2">
             <span className="cv-sticker text-xs uppercase" data-en="Background">
               Riwayat
             </span>

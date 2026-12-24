@@ -11,7 +11,7 @@ export default function Portfolio({ children, path = '/' }) {
       <ViewTransition name="portfolio">
         <div className={path !== '/' ? 'route-page' : 'home-page'}>
           <main id="page-start">{children}</main>
-          <Footer />
+          <Footer path={path} />
         </div>
       </ViewTransition>
       <Dialogs />

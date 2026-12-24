@@ -335,14 +335,12 @@ body {
 .contact-shortcuts > :hover, .footer-links a:hover { color: white; }
 .footer-links a { padding-block: 8px; }
 .loading-image::after {
+  background: #0b152d;
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, #0b152d 30%, #1d3862 50%, #0b152d 70%) 0 0 / 300% 100%;
-  animation: placeholder-sweep 1.4s linear infinite;
   pointer-events: none;
 }
-@keyframes placeholder-sweep { to { background-position: -150% 0; } }
 .zoom-project { display: block; width: 100%; height: 100%; cursor: zoom-in; }
 .zoom-project svg, #image-preview button {
   position: absolute;
@@ -942,22 +940,6 @@ body {
   transition: padding .3s ease, top .3s ease, box-shadow .3s ease;
 }
 
-.pill-navbar::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  inset: -2px;
-  padding: 2px;
-  border-radius: inherit;
-  background: linear-gradient(105deg, transparent 42%, #fffffb 50%, transparent 58%) 125% 0 / 300% 100% no-repeat;
-  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
-  mask-composite: exclude;
-  animation: nav-sheen 12s ease-in-out infinite;
-}
-@keyframes nav-sheen {
-  0%, 82% { background-position: 125% 0; }
-  100% { background-position: -25% 0; }
-}
 @media (min-width: 641px) {
   .pill-navbar.compact { top: 9px; padding: 4px 16px; }
 }
@@ -1834,32 +1816,6 @@ dialog.modal-backdrop {
   border: 0;
 }
 dialog.modal-backdrop:not([open]), [hidden] { display: none !important; }
-@media screen and (prefers-reduced-motion: no-preference) {
-  .reveal-once {
-    --reveal-distance: 16px;
-    --reveal-time: 480ms;
-    animation: section-enter var(--reveal-time) cubic-bezier(.2,.75,.25,1) var(--reveal-delay) backwards;
-  }
-  .tool-list li.reveal-once { --reveal-distance: 9px; --reveal-time: 350ms; }
-  #journey .reveal-once.pl-6::before {
-    transform-origin: top;
-    animation: timeline-draw var(--reveal-time) ease-out var(--reveal-delay) backwards;
-  }
-  #contact-form-container.reveal-once {
-    animation-name: section-enter, contact-highlight;
-  }
-  .reveal-once:focus-within { animation: none; }
-  @media (max-width: 767px) {
-    .reveal-once { --reveal-distance: 10px; --reveal-time: 350ms; }
-  }
-}
-@keyframes section-enter {
-  from { opacity: 0; translate: 0 var(--reveal-distance); }
-  to { opacity: 1; translate: 0 0; }
-}
-@keyframes timeline-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes contact-highlight { 55% { border-color: #38bdf8b0; } }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1902,29 +1858,30 @@ dialog.modal-backdrop:not([open]), [hidden] { display: none !important; }
 .opening-line::before { content: ''; display: block; height: 100%; background: #38bdf8; }
 @media (prefers-reduced-motion: no-preference) {
   .opening-line::before { animation: scan-line .95s ease-in-out infinite; }
-  #opening.opening-done {
-    transition: clip-path .42s cubic-bezier(.68,0,.22,1);
-  }
-  #opening { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
-  #opening.opening-done { clip-path: polygon(0 0,100% 0,100% 0,0 0); }
-  .opening-done .opening-mark { opacity: 0; translate: 0 -14px; transition: .22s ease; }
+  #opening.opening-done { opacity: 0; transition: opacity .36s ease; }
   header:has(.pill-navbar) { view-transition-name: site-nav; }
-  ::view-transition-group(site-nav) { z-index: 2; animation-duration: .2s; }
-  ::view-transition-group(portfolio) { animation-duration: .48s; }
-  ::view-transition-old(portfolio) { animation: page-away .48s ease both; }
-  ::view-transition-new(portfolio) { animation: page-in .48s cubic-bezier(.65,0,.22,1) both; }
+  ::view-transition-group(site-nav) { z-index: 2; animation-duration: .18s; }
+  ::view-transition-group(portfolio) {
+    animation-duration: .4s;
+    animation-timing-function: cubic-bezier(.32,.72,0,1);
+  }
+  ::view-transition-old(portfolio), ::view-transition-new(portfolio) {
+    mix-blend-mode: normal;
+    object-fit: none;
+    object-position: top left;
+    animation: route-exit .4s cubic-bezier(.32,.72,0,1) both;
+  }
+  ::view-transition-new(portfolio) { animation-name: route-enter; }
+  :root:active-view-transition-type(backward)::view-transition-old(portfolio) { animation-name: route-exit-back; }
+  :root:active-view-transition-type(backward)::view-transition-new(portfolio) { animation-name: route-enter-back; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   ::view-transition-old(root) { display: none; }
-  @supports not (view-transition-name: portfolio) {
-    .route-page main { animation: page-away .28s ease reverse; }
-  }
 }
+@keyframes route-enter { from { transform: translateX(100%); } }
+@keyframes route-exit { to { transform: translateX(-100%); } }
+@keyframes route-enter-back { from { transform: translateX(-100%); } }
+@keyframes route-exit-back { to { transform: translateX(100%); } }
 @keyframes scan-line { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-@keyframes page-away { to { opacity: 0; transform: translateY(-18px); } }
-@keyframes page-in {
-  from { clip-path: polygon(0 0,100% 0,100% 0,0 0); transform: translateY(16px); }
-  to { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); transform: translateY(0); }
-}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

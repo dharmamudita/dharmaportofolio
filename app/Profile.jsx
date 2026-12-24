@@ -6,7 +6,7 @@ export default function Profile() {
     <>
       <section id="about" className="relative pt-28 pb-12 sm:pt-32 sm:pb-16 overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-reveal className="text-center mb-8 sm:mb-12">
+          <div className="text-center mb-8 sm:mb-12">
             <div className="inline-block relative">
               <div className="absolute -top-3 -left-5 text-[#d7fc04] hidden sm:block animate-pulse">
                 <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
@@ -43,7 +43,7 @@ export default function Profile() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative">
             <div className="canva-crosshair -top-6 left-0 hidden sm:block"></div>
             <div className="canva-crosshair -top-6 right-0 hidden sm:block"></div>
-            <div data-reveal className="lg:col-span-4 flex flex-col items-center relative">
+            <div className="lg:col-span-4 flex flex-col items-center relative">
               <div className="canva-dot-grid -top-5 -left-5 w-28 h-28 hidden sm:block"></div>
               <div className="relative w-full max-w-[156px] lg:max-w-[240px] tilt-card" data-tilt>
                 <div className="canva-tape canva-tape-strip canva-tape-blue canva-tape-top-left"></div>

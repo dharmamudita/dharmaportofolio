@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import RouteLink from './RouteLink';
 import { Briefcase, Code, LayoutGrid, Mail, User } from 'lucide-react';
 
 export default function Navigation({ path }) {
@@ -16,26 +16,26 @@ export default function Navigation({ path }) {
           className="pill-navbar pointer-events-auto flex items-center justify-center gap-3 sm:gap-4"
         >
           <div className="nav-segmented-pill">
-            <Link href="/" data-section="about" className={path === '/' ? 'nav-link-pill active' : 'nav-link-pill'} aria-label="Profil" title="Profil">
+            <RouteLink from={path} href="/" data-section="about" className={path === '/' ? 'nav-link-pill active' : 'nav-link-pill'} aria-label="Profil" title="Profil">
               <User className="w-4 h-4" />
               <span data-en="Profile">Profil</span>
-            </Link>
-            <Link href="/proyek" data-section="demos" className={path === '/proyek' ? 'nav-link-pill active' : 'nav-link-pill'} aria-label="Proyek" title="Proyek">
+            </RouteLink>
+            <RouteLink from={path} href="/proyek" data-section="demos" className={path === '/proyek' ? 'nav-link-pill active' : 'nav-link-pill'} aria-label="Proyek" title="Proyek">
               <LayoutGrid className="w-4 h-4" />
               <span data-en="Projects">Proyek</span>
-            </Link>
-            <Link href="/keahlian" data-section="skills" className={path === '/keahlian' ? 'nav-link-pill active' : 'nav-link-pill'} aria-label="Keahlian" title="Keahlian">
+            </RouteLink>
+            <RouteLink from={path} href="/keahlian" data-section="skills" className={path === '/keahlian' ? 'nav-link-pill active' : 'nav-link-pill'} aria-label="Keahlian" title="Keahlian">
               <Code className="w-4 h-4" />
               <span data-en="Skills">Keahlian</span>
-            </Link>
-            <Link href="/pengalaman" data-section="journey" className={path === '/pengalaman' ? 'nav-link-pill active' : 'nav-link-pill'} aria-label="Pengalaman" title="Pengalaman">
+            </RouteLink>
+            <RouteLink from={path} href="/pengalaman" data-section="journey" className={path === '/pengalaman' ? 'nav-link-pill active' : 'nav-link-pill'} aria-label="Pengalaman" title="Pengalaman">
               <Briefcase className="w-4 h-4" />
               <span data-en="Experience">Pengalaman</span>
-            </Link>
-            <Link href="/kontak" data-section="contact" className={path === '/kontak' ? 'nav-link-pill active' : 'nav-link-pill'} aria-label="Kontak" title="Kontak">
+            </RouteLink>
+            <RouteLink from={path} href="/kontak" data-section="contact" className={path === '/kontak' ? 'nav-link-pill active' : 'nav-link-pill'} aria-label="Kontak" title="Kontak">
               <Mail className="w-4 h-4" />
               <span data-en="Contact">Kontak</span>
-            </Link>
+            </RouteLink>
           </div>
           <div className="h-5 w-[1px] bg-white/15 shrink-0 mx-1"></div>
           <div className="flex items-center gap-2 shrink-0">

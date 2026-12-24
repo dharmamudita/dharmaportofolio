@@ -15,7 +15,7 @@ export default function Skills() {
     <>
       <section id="skills" className="py-16 md:py-24 relative">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div data-reveal className="text-center space-y-4">
+          <div className="text-center space-y-4">
             <span className="cv-sticker text-xs uppercase tracking-wider" data-en="My toolkit">
               Perangkat kerja
             </span>
@@ -203,7 +203,7 @@ export default function Skills() {
             </span>
             <ChevronDown aria-hidden="true" />
           </button>
-          <article data-reveal className="agent-panel">
+          <article className="agent-panel">
             <div>
               <span className="agent-label">
                 <Workflow aria-hidden="true" /> Agentic AI Development
