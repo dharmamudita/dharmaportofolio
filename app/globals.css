@@ -1,3 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Outfit';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+}
 /* ==========================================================================
    DHARMA MUDITA - PORTFOLIO DESIGN SYSTEM & STYLES (V3)
    Theme: Elegant Royal Navy & Deep Cobalt with Vibrant Neon Lime Accents
@@ -819,14 +841,14 @@ body {
   z-index: 20;
 }
 
-.profile-actions .canva-github-badge[href="#demos"],
+.profile-actions .canva-github-badge[data-section="demos"],
 .profile-actions .action-print-cv {
   color: #38bdf8;
   border-color: #38bdf8;
   box-shadow: 0 10px 24px -5px rgba(0, 0, 0, 0.6), 0 0 18px rgba(56, 189, 248, 0.28);
 }
 
-.profile-actions .canva-github-badge[href="#demos"] svg,
+.profile-actions .canva-github-badge[data-section="demos"] svg,
 .profile-actions .action-print-cv svg {
   color: inherit;
 }
@@ -1020,14 +1042,14 @@ body {
 @keyframes nav-rock { 35% { transform: rotate(-14deg); } 68% { transform: rotate(10deg); } }
 @keyframes nav-open { 50% { transform: scaleX(1.35); } }
 @keyframes nav-drop { 50% { transform: translateY(3px); } }
-.nav-link-pill[href="#about"]:is(:hover, .show-hint) svg { animation: nav-pop .4s; }
-.nav-link-pill[href="#demos"]:is(:hover, .show-hint) rect { animation: nav-lift .38s; }
-.nav-link-pill[href="#demos"] rect:nth-child(2) { animation-delay: .05s; }
-.nav-link-pill[href="#demos"] rect:nth-child(3) { animation-delay: .1s; }
-.nav-link-pill[href="#demos"] rect:nth-child(4) { animation-delay: .15s; }
-.nav-link-pill[href="#skills"]:is(:hover, .show-hint) svg { animation: nav-open .4s; }
-.nav-link-pill[href="#journey"]:is(:hover, .show-hint) svg { animation: nav-rock .45s; }
-.nav-link-pill[href="#contact"]:is(:hover, .show-hint) svg { animation: nav-lift .38s; }
+.nav-link-pill[data-section="about"]:is(:hover, .show-hint) svg { animation: nav-pop .4s; }
+.nav-link-pill[data-section="demos"]:is(:hover, .show-hint) rect { animation: nav-lift .38s; }
+.nav-link-pill[data-section="demos"] rect:nth-child(2) { animation-delay: .05s; }
+.nav-link-pill[data-section="demos"] rect:nth-child(3) { animation-delay: .1s; }
+.nav-link-pill[data-section="demos"] rect:nth-child(4) { animation-delay: .15s; }
+.nav-link-pill[data-section="skills"]:is(:hover, .show-hint) svg { animation: nav-open .4s; }
+.nav-link-pill[data-section="journey"]:is(:hover, .show-hint) svg { animation: nav-rock .45s; }
+.nav-link-pill[data-section="contact"]:is(:hover, .show-hint) svg { animation: nav-lift .38s; }
 .nav-action-pill.action-print-cv:hover svg { animation: nav-drop .42s; }
 #audio-toggle-btn[aria-pressed="true"] { border-color: #d7fc0480; background: #d7fc0415; }
 #audio-toggle-btn[aria-pressed="true"] svg { animation: nav-pop .55s 2; }
@@ -1841,4 +1863,68 @@ dialog.modal-backdrop:not([open]), [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Opening screen and route transitions */
+.route-page main { min-height: 85svh; }
+.route-page main > section { padding-top: clamp(6rem, 12vw, 9rem); }
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #0b2157, #050a16 70%);
+  color: #f8fafc;
+  animation: opening-failsafe 0s 7s forwards !important;
+}
+@keyframes opening-failsafe { to { visibility: hidden; } }
+.opening-mark {
+  text-align: center;
+  transform: rotate(-2deg);
+  font: 900 4.5rem/1 'Outfit', sans-serif;
+  letter-spacing: -.06em;
+}
+.opening-mark > span {
+  display: block;
+  padding: .05em .3em .1em;
+  border: 2px solid #d7fc04;
+  border-radius: 8% 1% 7% 2%;
+  box-shadow: 0 0 30px #d7fc0419;
+}
+.opening-mark > span span { color: #d7fc04; }
+.opening-mark small {
+  display: block;
+  font: 600 .7rem 'JetBrains Mono', monospace;
+  letter-spacing: .21em;
+}
+.opening-line { height: 3px; margin: 1rem 0 .8rem; overflow: hidden; background: #ffffff1c; }
+.opening-line::before { content: ''; display: block; height: 100%; background: #38bdf8; }
+@media (prefers-reduced-motion: no-preference) {
+  .opening-line::before { animation: scan-line .95s ease-in-out infinite; }
+  #opening.opening-done {
+    transition: clip-path .42s cubic-bezier(.68,0,.22,1);
+  }
+  #opening { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+  #opening.opening-done { clip-path: polygon(0 0,100% 0,100% 0,0 0); }
+  .opening-done .opening-mark { opacity: 0; translate: 0 -14px; transition: .22s ease; }
+  header:has(.pill-navbar) { view-transition-name: site-nav; }
+  ::view-transition-group(site-nav) { z-index: 2; animation-duration: .2s; }
+  ::view-transition-group(portfolio) { animation-duration: .48s; }
+  ::view-transition-old(portfolio) { animation: page-away .48s ease both; }
+  ::view-transition-new(portfolio) { animation: page-in .48s cubic-bezier(.65,0,.22,1) both; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  ::view-transition-old(root) { display: none; }
+  @supports not (view-transition-name: portfolio) {
+    .route-page main { animation: page-away .28s ease reverse; }
+  }
+}
+@keyframes scan-line { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes page-away { to { opacity: 0; transform: translateY(-18px); } }
+@keyframes page-in {
+  from { clip-path: polygon(0 0,100% 0,100% 0,0 0); transform: translateY(16px); }
+  to { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
