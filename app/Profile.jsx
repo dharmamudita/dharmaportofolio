@@ -140,8 +140,8 @@ export default function Profile() {
               </h2>
               <div className="profile-summary max-w-2xl space-y-3 text-base leading-relaxed text-slate-300">
                 <p className="text-slate-200">
-                  <span data-en="I’m Dharma Mudita, an Informatics student at Universitas Teknokrat Indonesia. I focus on">
-                    Saya Dharma Mudita, mahasiswa Informatika di Universitas Teknokrat Indonesia dengan fokus pada
+                  <span data-en="I’m Dharma Mudita, a final-year Informatics student at Universitas Teknokrat Indonesia. I have completed all my coursework and am awaiting my thesis defense. My focus is on">
+                    Saya Dharma Mudita, mahasiswa tingkat akhir S1 Informatika di Universitas Teknokrat Indonesia. Saya sudah menyelesaikan seluruh mata kuliah dan kini menunggu sidang akhir. Saya berfokus pada
                   </span>
                   <strong
                     className="font-semibold text-white"
@@ -172,7 +172,7 @@ export default function Profile() {
                   <span data-en="Contact me">Hubungi Saya</span>
                 </Link>
                 <a
-                  href="/CV.pdf?v=7"
+                  href="/CV.pdf?v=8"
                   target="_blank"
                   download="CV_Dharma_Mudita.pdf"
                   className="canva-github-badge action-print-cv group"

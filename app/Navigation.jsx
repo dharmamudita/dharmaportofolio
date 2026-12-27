@@ -59,7 +59,7 @@ export default function Navigation({ path }) {
               </svg>
             </button>
             <a
-              href="/CV.pdf?v=7"
+              href="/CV.pdf?v=8"
               target="_blank"
               download="CV_Dharma_Mudita.pdf"
               className="action-print-cv nav-action-pill"

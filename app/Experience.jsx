@@ -91,10 +91,9 @@ export default function Experience() {
                 </div>
                 <p
                   className="text-xs text-slate-300 leading-relaxed pt-1"
-                  data-en="I study software engineering, artificial intelligence, and database management. I expect to graduate in 2027."
+                  data-en="I have completed all coursework, including software engineering, artificial intelligence, and database management. I am awaiting my thesis defense."
                 >
-                  Saya mempelajari rekayasa perangkat lunak, kecerdasan buatan, dan pengelolaan basis data. Target
-                  lulus pada 2027.
+                  Saya telah menyelesaikan seluruh mata kuliah, termasuk rekayasa perangkat lunak, kecerdasan buatan, dan pengelolaan basis data. Saat ini saya menunggu sidang akhir.
                 </p>
               </div>
               <div className="relative pl-6 before:content-[''] before:absolute before:left-1 before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-600 space-y-2 pt-2">

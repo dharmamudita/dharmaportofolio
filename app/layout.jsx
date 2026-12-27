@@ -2,7 +2,7 @@ import './globals.css';
 
 const title = 'Dharma Mudita | Full-Stack Developer & AI Engineer';
 const description =
-  'Portofolio Dharma Mudita, mahasiswa Informatika di Bandar Lampung. Jelajahi proyek pengembangan web, integrasi AI, desain grafis, dan penyuntingan video.';
+  'Portofolio Dharma Mudita, mahasiswa tingkat akhir Informatika di Bandar Lampung yang telah menyelesaikan seluruh mata kuliah dan menunggu sidang akhir. Jelajahi proyek pengembangan web, integrasi AI, desain grafis, dan penyuntingan video.';
 const url = 'https://dharmamudita.my.id/';
 const images = ['/assets/pasfoto.jpeg'];
 

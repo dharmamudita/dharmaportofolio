@@ -236,6 +236,16 @@ body {
   gap: 12px;
 }
 .tool-list[data-visible="12"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* Center the last card when it is alone on its row. */
+@media (min-width: 1024px) {
+  .tool-list > li:nth-child(9n+1 of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 5; }
+}
+@media (min-width: 480px) and (max-width: 1023px) {
+  .tool-list:not([data-visible="9"]) > li:nth-child(4n+1 of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 2 / span 2; }
+}
+@media (max-width: 479px) {
+  .tool-list > li:nth-child(3n+1 of :not([hidden])):nth-last-child(1 of :not([hidden])) { grid-column: 2; }
+}
 .tool-list li {
   background: #0a152bef;
   border: 1px solid #203355;

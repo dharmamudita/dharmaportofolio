@@ -26,7 +26,7 @@ export function initSkillFilters(listen, cyberAudio) {
     let expanded = false;
     function render() {
       const limit = narrow.matches ? 12 : 18;
-      const visible = expanded ? matches : matches.slice(0, limit);
+      const visible = expanded || matches.length === limit + 1 ? matches : matches.slice(0, limit);
       list.dataset.visible = visible.length;
       tools.forEach((tool) => {
         tool.hidden = !visible.includes(tool);

@@ -79,6 +79,10 @@ export default function Skills() {
               <img src="/assets/tech/canva.svg" alt="" width="30" height="30" loading="lazy" />
               <span>Canva</span>
             </li>
+            <li data-skill="creative">
+              <img src="/assets/tech/coreldraw.png" alt="" width="30" height="30" loading="lazy" />
+              <span>CorelDRAW</span>
+            </li>
             <li data-skill="creative" className="logo-mono">
               <img src="/assets/tech/capcut.svg" alt="" width="30" height="30" loading="lazy" />
               <span>CapCut</span>
