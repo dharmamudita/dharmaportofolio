@@ -75,7 +75,7 @@ export default function ProjectGallery({ heading, children }) {
     const url = new URL(location.href);
     if (id === 'all') url.searchParams.delete('project');
     else url.searchParams.set('project', id);
-    url.hash = url.pathname === '/' ? 'demos' : '';
+    url.hash = 'demos';
     history.replaceState(history.state, '', url);
     setFilter(id);
     setPage(1);

@@ -1,4 +1,7 @@
-import Portfolio from './Portfolio';
+import Navigation from './Navigation';
+import Footer from './Footer';
+import Dialogs from './Dialogs';
+import Interactions from './Interactions';
 import Profile from './Profile';
 import Projects from './Projects';
 import Skills from './Skills';
@@ -26,13 +29,19 @@ const person = {
 
 export default function Page() {
   return (
-    <Portfolio>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-      <Profile />
-      <Projects />
-      <Skills />
-      <Experience />
-      <Contact />
-    </Portfolio>
+      <Navigation />
+      <main id="page-start">
+        <Profile />
+        <Projects />
+        <Skills />
+        <Experience />
+        <Contact />
+      </main>
+      <Footer />
+      <Dialogs />
+      <Interactions />
+    </>
   );
 }

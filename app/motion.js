@@ -160,7 +160,7 @@ export function initMotion(listen, cleanup) {
 
     function update() {
       const index = sections.findLastIndex((section) => section && section.getBoundingClientRect().top <= 180);
-      const next = links[index] || links.find(link => link.pathname === location.pathname) || links[0];
+      const next = links[index] || links[0];
       bar.classList.toggle('compact', scrollY > 75);
       if (next === active) return;
       active = next;

@@ -3,7 +3,6 @@ import { CyberAudio } from './soundControls';
 import { initSkillFilters } from './skillFilters';
 
 import { initMotion } from './motion';
-import { useRouter } from 'next/navigation';
 import { finishOpening } from './opening';
 import { useEffect } from 'react';
 import { initProjectsAndModal } from './galleryDialogs';
@@ -20,7 +19,6 @@ function fillIcons() {
 }
 
 export default function Interactions() {
-  const router = useRouter();
   useEffect(() => {
     const controller = new AbortController();
     const cleanup = [];
@@ -361,7 +359,7 @@ export default function Interactions() {
       initPageControls();
       if (document.getElementById('tool-list')) initSkillFilters(listen, cyberAudio);
 
-      initProjectsAndModal({ router, listen, translate, cyberAudio, fillIcons, signal: controller.signal });
+      initProjectsAndModal({ listen, translate, cyberAudio, fillIcons, signal: controller.signal });
       initContactActions();
 
       initMotion(listen, cleanup);
@@ -381,6 +379,6 @@ export default function Interactions() {
       controller.abort();
       cleanup.forEach((dispose) => dispose());
     };
-  }, [router]);
+  }, []);
   return null;
 }

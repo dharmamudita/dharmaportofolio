@@ -1,6 +1,6 @@
 import { projectsData, photoProjects } from './projects';
 
-export function initProjectsAndModal({ router, listen, translate, cyberAudio, fillIcons, signal }) {
+export function initProjectsAndModal({ listen, translate, cyberAudio, fillIcons, signal }) {
   function showPhotoProject(photo, modal, content) {
     const { count, title, id } = photo;
     content.innerHTML = `
@@ -266,11 +266,7 @@ export function initProjectsAndModal({ router, listen, translate, cyberAudio, fi
         listen(discussBtn, 'click', () => {
           closeModal();
           const targetSection = document.getElementById('contact-form-container');
-          if (!targetSection) {
-              router.push('/kontak?diskusi=' + encodeURIComponent(data.title));
-              return;
-            }
-            if (targetSection) {
+          if (targetSection) {
             targetSection.scrollIntoView({ behavior: 'auto' });
             const msgInput = document.getElementById('form-message');
             if (msgInput && !msgInput.value.trim()) {

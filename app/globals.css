@@ -1832,8 +1832,6 @@ dialog.modal-backdrop:not([open]), [hidden] { display: none !important; }
 }
 
 /* Opening screen and route transitions */
-.route-page main { min-height: 85svh; }
-.route-page main > section { padding-top: clamp(6rem, 12vw, 9rem); }
 #opening {
   position: fixed;
   inset: 0;
@@ -1869,29 +1867,5 @@ dialog.modal-backdrop:not([open]), [hidden] { display: none !important; }
 @media (prefers-reduced-motion: no-preference) {
   .opening-line::before { animation: scan-line .95s ease-in-out infinite; }
   #opening.opening-done { opacity: 0; transition: opacity .36s ease; }
-  header:has(.pill-navbar) { view-transition-name: site-nav; }
-  ::view-transition-group(site-nav) { z-index: 2; animation-duration: .18s; }
-  ::view-transition-group(portfolio) {
-    animation-duration: .4s;
-    animation-timing-function: cubic-bezier(.32,.72,0,1);
-  }
-  ::view-transition-old(portfolio), ::view-transition-new(portfolio) {
-    mix-blend-mode: normal;
-    object-fit: none;
-    object-position: top left;
-    animation: route-exit .4s cubic-bezier(.32,.72,0,1) both;
-  }
-  ::view-transition-new(portfolio) { animation-name: route-enter; }
-  :root:active-view-transition-type(backward)::view-transition-old(portfolio) { animation-name: route-exit-back; }
-  :root:active-view-transition-type(backward)::view-transition-new(portfolio) { animation-name: route-enter-back; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-  ::view-transition-old(root) { display: none; }
 }
-@keyframes route-enter { from { transform: translateX(100%); } }
-@keyframes route-exit { to { transform: translateX(-100%); } }
-@keyframes route-enter-back { from { transform: translateX(-100%); } }
-@keyframes route-exit-back { to { transform: translateX(100%); } }
 @keyframes scan-line { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-}

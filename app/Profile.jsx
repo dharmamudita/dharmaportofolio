@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { FileDown, Laptop, Mail } from 'lucide-react';
 
 export default function Profile() {
@@ -60,8 +59,8 @@ export default function Profile() {
                     />
                   </div>
                   <div className="flex items-center justify-center gap-5 py-2.5 text-[#d7fc04]">
-                    <Link
-                      href="/kontak" data-section="contact"
+                    <a
+                      href="#contact" data-section="contact"
                       className="hover:scale-125 transition-transform text-[#d7fc04] cursor-pointer"
                       title="Kirim Pesan"
                       aria-label="Kirim Pesan"
@@ -74,7 +73,7 @@ export default function Profile() {
                           d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
                         />
                       </svg>
-                    </Link>
+                    </a>
                     <button
                       type="button"
                       className="hover:scale-125 transition-transform cursor-pointer"
@@ -163,14 +162,14 @@ export default function Profile() {
                 </p>
               </div>
               <div className="profile-actions flex flex-wrap items-center gap-4 pt-1 font-display font-extrabold text-sm tracking-wide">
-                <Link href="/proyek" data-section="demos" className="canva-github-badge">
+                <a href="#demos" data-section="demos" className="canva-github-badge">
                   <Laptop className="w-4 h-4" />
                   <span data-en="View projects">Lihat Proyek</span>
-                </Link>
-                <Link href="/kontak" data-section="contact" className="canva-github-badge">
+                </a>
+                <a href="#contact" data-section="contact" className="canva-github-badge">
                   <Mail className="w-4 h-4" />
                   <span data-en="Contact me">Hubungi Saya</span>
-                </Link>
+                </a>
                 <a
                   href="/CV.pdf?v=8"
                   target="_blank"
